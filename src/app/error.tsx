@@ -12,7 +12,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
   return (
     <div className="container-page max-w-xl py-24">
       <p className="text-sm font-semibold text-danger">문제가 생겼어요</p>
-      <h1 className="mt-3 font-serif text-3xl font-bold tracking-tight">요청을 처리하지 못했습니다</h1>
+      <h1 className="mt-3 font-serif text-3xl font-medium tracking-tight">요청을 처리하지 못했습니다</h1>
       <p className="mt-4 leading-relaxed text-secondary">
         권한이 없는 작업이었거나 잠시 연결이 불안정했을 수 있어요. 다시 시도해도 같은 문제가 생기면 운영진에게 알려 주세요.
       </p>

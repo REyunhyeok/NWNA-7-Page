@@ -49,7 +49,7 @@ export default async function SiteDetailPage({ params }: Params) {
         <SiteThumb title={site.title} className="h-40 sm:h-52" />
         <div className="p-6 sm:p-8">
           <p className="tabular-nums text-xs text-tertiary">{hostOf(site.url)}</p>
-          <h1 className="mt-1 font-serif text-3xl font-bold tracking-tight sm:text-4xl">{site.title}</h1>
+          <h1 className="mt-1 font-serif text-3xl font-medium tracking-tight sm:text-4xl">{site.title}</h1>
           <p className="mt-2 text-lg text-secondary">{site.summary}</p>
 
           {parseTags(site.techStack).length > 0 && (

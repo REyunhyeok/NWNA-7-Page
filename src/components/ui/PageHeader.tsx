@@ -15,7 +15,7 @@ export default function PageHeader({
   return (
     <header className="flex flex-col gap-5 border-b border-foreground pb-6 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h1 className="font-serif text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
+        <h1 className="font-serif text-3xl font-medium tracking-tight sm:text-4xl">{title}</h1>
         {description && <p className="mt-2 text-secondary sm:text-[17px]">{description}</p>}
       </div>
       {action && <div className="shrink-0">{action}</div>}

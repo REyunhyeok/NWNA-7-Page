@@ -23,6 +23,8 @@ export const metadata: Metadata = {
     url: "/",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: SITE.title }],
   },
+  // taste-skill: 페이지 종류 선언 (회원제 웹 앱)
+  other: { "page-type": "software", "site-kind": "software" },
   twitter: {
     card: "summary_large_image",
     title: SITE.title,
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
 };
 
 // 제목용 명조 (붓글씨 로고와 어울리는 무게감). 본문은 Pretendard
-const serif = Noto_Serif_KR({ weight: ["600", "700", "900"], subsets: ["latin"], display: "swap", preload: false, variable: "--font-serif" });
+const serif = Noto_Serif_KR({ weight: ["500", "600"], subsets: ["latin"], display: "swap", preload: false, variable: "--font-serif" });
 
 export const viewport: Viewport = {
   themeColor: [
@@ -43,14 +45,13 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ko" suppressHydrationWarning className={serif.variable}>
+    <html lang="ko" data-type="software" suppressHydrationWarning className={serif.variable}>
       <head>
         <ThemeScript />
+        {/* 첫 화면 등장(motion.md): 스크립트가 켜진 방문에만 html.m-enter */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('m-enter')" }} />
       </head>
       <body className="flex min-h-screen flex-col">
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-sheet focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2">
-          본문으로 건너뛰기
-        </a>
         <Providers>
           <Navbar />
           <main id="main" className="flex-1">{children}</main>

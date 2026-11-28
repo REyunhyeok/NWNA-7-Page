@@ -14,7 +14,7 @@ export default async function SignupPage() {
 
   return (
     <>
-      <h1 className="font-serif text-3xl font-bold tracking-tight">회원가입</h1>
+      <h1 className="font-serif text-3xl font-medium tracking-tight">회원가입</h1>
       <p className="mt-2 text-secondary">운영진에게 받은 7기 인증 코드가 필요해요.</p>
       <div className="mt-8">
         <SignupForm />

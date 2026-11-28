@@ -13,6 +13,7 @@ prisma/*.db
 prisma/*.db-journal
 uploads/
 
-# 외부 스킬 설치본 (skills-lock.json 으로 복원: npx skills experimental_install)
+# 외부 스킬 설치본(세션 한정)과 그 검사 결과
 .claude/skills/
 .agents/
+.taste-skill/

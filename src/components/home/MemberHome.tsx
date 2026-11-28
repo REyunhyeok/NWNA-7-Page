@@ -49,7 +49,7 @@ export default async function MemberHome({ user }: { user: { id: string; name: s
       {/* 인사 + 빠른 실행 */}
       <section className="flex flex-col gap-6 border-b border-foreground pb-6 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h1 className="font-serif text-3xl font-bold tracking-tight sm:text-4xl">
+          <h1 className="font-serif text-3xl font-medium tracking-tight sm:text-4xl">
             {greeting()}, {user.name}님
           </h1>
           <p className="mt-1.5 text-secondary">오늘 동지들은 무엇을 나눴을까요?</p>

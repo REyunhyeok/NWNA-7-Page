@@ -29,6 +29,14 @@
     --like: 27 42 74;
     --like-soft: 238 241 246;
     color-scheme: light;
+
+
+    /* motion tokens (taste-skill motion.md) */
+    --m-in: 150ms;
+    --m-out: 120ms;
+    --m-press: 90ms;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --m-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
   }
   .dark {
     --background: 11 18 32;
@@ -56,7 +64,8 @@
   }
 
   html {
-    scroll-behavior: smooth;
+    /* taste-skill layout-v4: 앵커 이동이 화면 격자에 맞도록, 포커스 이동이 즉시 보이도록 smooth 없음 */
+    scroll-behavior: auto;
   }
   body {
     @apply bg-background text-foreground antialiased;
@@ -81,10 +90,19 @@
     outline: 2px solid rgb(var(--foreground));
     outline-offset: 3px;
   }
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  [tabindex] {
+    scroll-margin-top: 96px;
+    scroll-margin-bottom: 24px;
+  }
+  .on-dark :focus-visible {
+    outline-color: #ffffff;
+  }
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
     *,
     *::before,
     *::after {
@@ -96,8 +114,17 @@
 
 /* ── Components (design-system/MASTER.md §6) ── */
 @layer components {
+  /* taste-skill .wrap: 한 컨테이너, 좌우 여백 80 / 48 / 24px, 최대 1280px, 안쪽 패딩 없음 */
   .container-page {
-    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+    --gut: 24px;
+    width: min(100% - 2 * var(--gut), 1280px);
+    margin-inline: auto;
+  }
+  @media (min-width: 640px) {
+    .container-page { --gut: 48px; }
+  }
+  @media (min-width: 1024px) {
+    .container-page { --gut: 80px; }
   }
 
   .btn {
@@ -172,4 +199,178 @@
   .link {
     @apply cursor-pointer font-semibold text-foreground underline decoration-border-strong underline-offset-4 hover:decoration-foreground;
   }
+}
+
+/* ── Motion layer (taste-skill motion.md: hover · press · underline · card lift · hero entrance) ── */
+@layer components {
+  /* 버튼: hover 1px 올라오고 채움이 잉크 쪽으로 한 단계, 누르면 1px 아래 + .985 */
+  .btn {
+    transition:
+      transform var(--m-out) var(--ease),
+      background-color var(--m-out) var(--ease),
+      border-color var(--m-out) var(--ease),
+      color var(--m-out) var(--ease);
+  }
+  .btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    transition-duration: var(--m-in);
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(1px) scale(0.985);
+    transition-duration: var(--m-press);
+  }
+  .btn-xl {
+    @apply h-14 px-8 text-base;
+  }
+  .btn-xl:hover:not(:disabled) {
+    transform: translateY(-2px);
+  }
+
+  /* 링크가 있는 카드: 2px 들리고 테두리가 한 단계 진해짐 */
+  .card-interactive,
+  .lift {
+    transition:
+      transform 180ms var(--ease),
+      border-color 180ms var(--ease),
+      box-shadow 180ms var(--ease);
+  }
+  .card-interactive:hover,
+  .lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgb(var(--foreground) / 0.06);
+  }
+
+  /* 밑줄이 왼쪽에서 오른쪽으로 그려지는 링크 (한 가지 링크 모양) */
+  .link,
+  .u-draw {
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor), linear-gradient(rgb(var(--border-strong)), rgb(var(--border-strong)));
+    background-size: 0% 1px, 100% 1px;
+    background-position: 0 100%, 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size var(--m-out) var(--ease);
+  }
+  .link:hover,
+  .u-draw:hover {
+    background-size: 100% 1px, 100% 1px;
+    transition-duration: 220ms;
+  }
+  .u-bare {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 220ms var(--ease), color var(--m-in) var(--ease);
+  }
+  .u-bare:hover {
+    background-size: 100% 1px;
+  }
+
+  /* 정지 버튼 (loop-pause, ui/base.css 와 같은 모양): 32px 원판, 44px 터치 영역 */
+  button.loop-pause {
+    position: absolute;
+    display: grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    border-radius: 9999px;
+    border: 1px solid rgb(var(--border-strong));
+    background: rgb(var(--surface));
+    color: rgb(var(--foreground));
+    opacity: 0.85;
+    cursor: pointer;
+  }
+  button.loop-pause::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 9999px;
+  }
+  button.loop-pause svg {
+    width: 12px;
+    height: 12px;
+    fill: currentColor;
+  }
+}
+
+/* taste-skill moment 가 읽는 토큰. 이름이 사이트 토큰(--muted, --accent)과 겹치므로 연출 요소 안에서만 정의 */
+[data-moment] {
+  --bg: rgb(var(--background));
+  --ink: rgb(var(--foreground));
+  --muted: rgb(var(--secondary));
+  --accent: #1b2a4a;
+  --line: rgb(var(--border));
+  --font-display: var(--font-serif), "Noto Serif KR", serif;
+  --display-weight: 500;
+  --display-tracking: -0.02em;
+  --t-h2: clamp(30px, 2.6vw + 10px, 48px);
+  --t-lead: clamp(18px, 0.3vw + 16px, 20px);
+  --s-3: 12px;
+  --s-4: 16px;
+}
+.dark [data-moment] {
+  --accent: #9db4e0;
+}
+
+/* 첫 화면 등장: h1 줄이 마스크에서 올라오고(700ms, 80ms 간격) 이어서 설명·버튼(12px, 520ms)·창(.98 → 1) */
+@keyframes enter-line {
+  from { transform: translateY(105%); }
+  to { transform: none; }
+}
+@keyframes enter-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes enter-media {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+[data-enter] .enter-line { display: block; overflow: hidden; padding-block: 0.14em 0.06em; margin-block: -0.14em -0.06em; }
+@media (min-width: 640px) { [data-enter] .enter-line > span { white-space: nowrap; } }
+html.m-enter [data-enter] .enter-line > span { display: block; animation: enter-line 700ms var(--m-ease-enter) both; }
+html.m-enter [data-enter] .enter-line:nth-child(2) > span { animation-delay: 80ms; }
+html.m-enter [data-enter] .enter-line:nth-child(3) > span { animation-delay: 160ms; }
+html.m-enter [data-enter] [data-enter-up] { animation: enter-up 520ms var(--m-ease-enter) both; animation-delay: calc(350ms + var(--i, 0) * 60ms); }
+html.m-enter [data-enter] [data-enter-media] { animation: enter-media 900ms var(--m-ease-enter) both; animation-delay: 450ms; }
+@media (prefers-reduced-motion: reduce) {
+  [data-enter] .enter-line > span,
+  [data-enter] [data-enter-up],
+  html.m-enter [data-enter] [data-enter-media] { animation: none; }
+  .btn:hover:not(:disabled), .btn:active:not(:disabled), .card-interactive:hover, .lift:hover { transform: none; }
+}
+
+/* 한 화면 = 한 섹션 (layout-v4.md). 상단바는 화면 위에 고정(65px)되어 섹션 위쪽 여백을 덮는다.
+   1024px 이상: 정확히 --h 화면 / 그 아래: 최소 --hm 화면, 내용이 더 길면 늘어남 */
+.screen {
+  min-height: calc(var(--hm, 1) * 100svh);
+  padding-block: 105px 48px;
+}
+.screen-hero {
+  height: 100svh;
+  min-height: 560px;
+  padding-top: 97px;
+  padding-bottom: 24px;
+}
+@media (max-width: 639px) {
+  .hm2 { --hm: 2; }
+}
+@media (min-width: 640px) {
+  .screen { padding-block: 113px 56px; }
+  .screen-hero { padding-top: 113px; padding-bottom: 48px; }
+}
+@media (min-width: 1024px) {
+  .screen { height: calc(var(--h, 1) * 100svh); min-height: 0; padding-block: 120px 72px; }
+  .screen-hero { padding-top: 120px; padding-bottom: 72px; }
+}
+
+/* 랜딩의 마무리+푸터가 한 화면(footer.closing)이므로 공통 푸터는 숨긴다 */
+body:has([data-closing]) > footer.site-footer {
+  display: none;
+}
+/* 고정 상단바 아래로 일반 페이지 내용을 내림. 화면 단위로 짠 페이지(랜딩·소개)는 섹션이 직접 여백을 가진다 */
+main {
+  padding-top: 65px;
+}
+body:has([data-closing]) main {
+  padding-top: 0;
 }

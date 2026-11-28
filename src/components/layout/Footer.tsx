@@ -12,7 +12,7 @@ const links = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-border bg-muted">
+    <footer className="site-footer border-t border-border bg-muted">
       <div className="container-page flex flex-col gap-8 py-12 sm:flex-row sm:justify-between">
         <div className="max-w-xs">
           <Logo />

@@ -154,15 +154,6 @@ npm run dev               # http://localhost:3000
 - 동지 가입: `/signup`에서 `COHORT_INVITE_CODE` 입력 (대소문자 무시)
 - DB 들여다보기: `npm run db:studio`
 
-## 외부 스킬
-
-- **Taste Skill** (`design-taste-frontend`, [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill)) — 웹 디자인 품질 점검용 Claude Code 스킬
-- 용량이 커서(약 40MB) 스킬 폴더는 Git에서 제외하고, 버전은 `skills-lock.json`에 기록합니다. 새 환경에서는 아래 명령으로 복원합니다.
-
-```bash
-npx skills experimental_install
-```
-
 ## 디자인 시스템
 
 - 기준 문서: [`design-system/MASTER.md`](design-system/MASTER.md) (v2)

@@ -57,7 +57,7 @@ export default async function SkillDetailPage({ params }: Params) {
             </Link>
           ))}
         </div>
-        <h1 className="mt-3 font-serif text-3xl font-bold tracking-tight sm:text-4xl">{skill.title}</h1>
+        <h1 className="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">{skill.title}</h1>
         <p className="mt-2 text-lg text-secondary">{skill.summary}</p>
         <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-secondary">
           <span className="flex items-center gap-2">

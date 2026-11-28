@@ -23,7 +23,7 @@ export function SiteThumb({ title, className = "h-32" }: { title: string; classN
   const idx = Array.from(title).reduce((a, c) => a + c.charCodeAt(0), 0) % palettes.length;
   return (
     <div aria-hidden className={`relative grid place-items-center overflow-hidden ${palettes[idx]} ${className}`}>
-            <span className="relative font-serif text-4xl font-bold text-white">{Array.from(title)[0]}</span>
+            <span className="relative font-serif text-4xl font-medium text-white">{Array.from(title)[0]}</span>
     </div>
   );
 }
@@ -32,7 +32,7 @@ export default function SiteCard({ site }: Props) {
   return (
     <Link
       href={`/sites/${site.id}`}
-      className="group flex cursor-pointer flex-col overflow-hidden rounded-lg border border-border bg-surface transition-colors duration-200 hover:border-foreground"
+      className="lift group flex cursor-pointer flex-col overflow-hidden rounded-lg border border-border bg-surface transition-colors duration-200 hover:border-foreground"
     >
       <SiteThumb title={site.title} />
       <div className="flex flex-1 flex-col p-5">
