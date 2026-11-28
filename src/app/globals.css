@@ -5,29 +5,29 @@
 
 /* ── Design tokens (design-system/MASTER.md §3) ── */
 @layer base {
-  /* 네이비 · 흰색 · 검은색 계열만 사용. 붉은색은 오류 안내에만 */
+  /* 흰색 · 검은색 중심, 네이비(--accent)는 작은 강조에만. 붉은색은 오류 안내에만 */
   :root {
     --background: 255 255 255;
     --surface: 255 255 255;
-    --muted: 244 246 249;
+    --muted: 243 243 241;
     --foreground: 17 17 17;
-    --secondary: 74 81 96;
-    --tertiary: 107 114 128;
-    --border: 227 231 238;
-    --border-strong: 200 207 219;
-    --primary: 27 42 74;
-    --primary-hover: 36 54 94;
+    --secondary: 74 74 70;
+    --tertiary: 110 110 105;
+    --border: 230 230 226;
+    --border-strong: 207 207 202;
+    --primary: 17 17 17;
+    --primary-hover: 51 51 51;
     --primary-fg: 255 255 255;
-    --primary-soft: 238 241 246;
-    --primary-soft-fg: 27 42 74;
+    --primary-soft: 243 243 241;
+    --primary-soft-fg: 17 17 17;
     --accent: 27 42 74;
     --accent-soft: 238 241 246;
     --success: 27 42 74;
-    --success-soft: 238 241 246;
+    --success-soft: 243 243 241;
     --danger: 180 35 24;
     --danger-soft: 253 236 234;
-    --like: 27 42 74;
-    --like-soft: 238 241 246;
+    --like: 17 17 17;
+    --like-soft: 243 243 241;
     color-scheme: light;
 
 
@@ -39,27 +39,27 @@
     --m-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
   }
   .dark {
-    --background: 11 18 32;
-    --surface: 17 26 46;
-    --muted: 24 34 58;
-    --foreground: 232 236 243;
-    --secondary: 180 188 203;
-    --tertiary: 138 148 168;
-    --border: 34 48 77;
-    --border-strong: 51 70 107;
-    --primary: 201 214 240;
-    --primary-hover: 221 229 245;
-    --primary-fg: 11 18 32;
-    --primary-soft: 24 34 58;
+    --background: 11 11 11;
+    --surface: 21 21 21;
+    --muted: 30 30 30;
+    --foreground: 242 242 239;
+    --secondary: 198 198 193;
+    --tertiary: 154 154 149;
+    --border: 42 42 42;
+    --border-strong: 60 60 60;
+    --primary: 242 242 239;
+    --primary-hover: 217 217 213;
+    --primary-fg: 17 17 17;
+    --primary-soft: 30 30 30;
     --primary-soft-fg: 232 236 243;
     --accent: 157 180 224;
-    --accent-soft: 24 34 58;
+    --accent-soft: 30 30 30;
     --success: 157 180 224;
-    --success-soft: 24 34 58;
+    --success-soft: 30 30 30;
     --danger: 248 113 113;
     --danger-soft: 59 22 24;
-    --like: 157 180 224;
-    --like-soft: 24 34 58;
+    --like: 242 242 239;
+    --like-soft: 30 30 30;
     color-scheme: dark;
   }
 
@@ -128,11 +128,11 @@
   }
 
   .btn {
-    @apply inline-flex h-11 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md px-5 text-sm font-semibold
+    @apply inline-flex h-11 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 text-[15px] font-semibold
       transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-sm {
-    @apply h-9 rounded-md px-3 text-xs;
+    @apply h-9 rounded-full px-4 text-sm;
   }
   .btn-primary {
     @apply btn bg-primary text-primary-fg hover:bg-primary-hover;
@@ -147,11 +147,11 @@
     @apply btn border border-danger/30 bg-surface text-danger hover:bg-danger-soft;
   }
   .btn-icon {
-    @apply inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md text-secondary transition-colors duration-200 hover:bg-muted hover:text-foreground;
+    @apply inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-secondary transition-colors duration-200 hover:bg-muted hover:text-foreground;
   }
 
   .input {
-    @apply h-11 w-full rounded-md border border-border-strong bg-surface px-3.5 text-base text-foreground placeholder:text-tertiary
+    @apply h-12 w-full rounded-xl border border-border-strong bg-surface px-4 text-base text-foreground placeholder:text-tertiary
       transition-colors duration-200 hover:border-border-strong focus:border-foreground focus:outline-none focus:ring-1 focus:ring-foreground aria-[invalid=true]:border-danger aria-[invalid=true]:ring-1 aria-[invalid=true]:ring-danger sm:text-sm;
   }
   textarea.input {
@@ -168,30 +168,33 @@
   }
 
   .card {
-    @apply rounded-lg border border-border bg-surface p-5;
+    @apply rounded-[20px] border border-border bg-surface p-6;
   }
   .card-interactive {
     @apply card cursor-pointer transition-colors duration-200 hover:border-foreground;
   }
 
   .badge {
-    @apply inline-flex items-center gap-1 rounded bg-muted px-2 py-0.5 text-xs font-medium text-secondary;
+    @apply inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold text-secondary;
   }
   .badge-primary {
     @apply badge border border-border bg-surface text-foreground;
   }
 
   .chip {
-    @apply inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-md border border-border bg-surface px-3.5 text-sm text-secondary
+    @apply inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-border bg-surface px-4 text-sm font-medium text-secondary
       transition-colors duration-200 hover:border-border-strong hover:text-foreground;
   }
   .chip-active {
     @apply border-foreground bg-foreground text-background hover:border-foreground hover:text-background;
   }
 
-  .heading-serif {
-    font-family: var(--font-serif), "Noto Serif KR", serif;
-    @apply font-bold tracking-tight;
+  /* 큰 제목: Pretendard 800, 자간을 바짝 좁힌 디스플레이 */
+  .font-display {
+    font-family: "Pretendard Variable", Pretendard, ui-sans-serif, system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.02;
   }
   .eyebrow {
     @apply text-sm font-semibold text-accent;
@@ -300,9 +303,9 @@
   --muted: rgb(var(--secondary));
   --accent: #1b2a4a;
   --line: rgb(var(--border));
-  --font-display: var(--font-serif), "Noto Serif KR", serif;
-  --display-weight: 500;
-  --display-tracking: -0.02em;
+  --font-display: "Pretendard Variable", Pretendard, sans-serif;
+  --display-weight: 800;
+  --display-tracking: -0.045em;
   --t-h2: clamp(30px, 2.6vw + 10px, 48px);
   --t-lead: clamp(18px, 0.3vw + 16px, 20px);
   --s-3: 12px;
@@ -373,4 +376,14 @@ main {
 }
 body:has([data-closing]) main {
   padding-top: 0;
+}
+
+/* 흐르는 줄: 큰 굵은 글자 (키트 CSS는 그대로 두고 이 페이지에서만 크기·굵기·색을 높임) */
+#join .marquee-big {
+  --t-lead: clamp(32px, 4vw, 64px);
+  --muted: rgb(var(--foreground));
+}
+#join .marquee-big .mo-mq__track {
+  font-weight: 800;
+  letter-spacing: -0.04em;
 }

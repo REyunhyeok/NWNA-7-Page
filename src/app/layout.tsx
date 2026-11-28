@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { SITE, siteUrl } from "@/lib/site";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
-import { Noto_Serif_KR } from "next/font/google";
 import Providers from "@/components/Providers";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -33,9 +32,6 @@ export const metadata: Metadata = {
   },
 };
 
-// 제목용 명조 (붓글씨 로고와 어울리는 무게감). 본문은 Pretendard
-const serif = Noto_Serif_KR({ weight: ["500", "600"], subsets: ["latin"], display: "swap", preload: false, variable: "--font-serif" });
-
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
@@ -45,7 +41,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ko" data-type="software" suppressHydrationWarning className={serif.variable}>
+    <html lang="ko" data-type="software" suppressHydrationWarning>
       <head>
         <ThemeScript />
         {/* 첫 화면 등장(motion.md): 스크립트가 켜진 방문에만 html.m-enter */}

@@ -30,7 +30,6 @@ const config: Config = {
       },
       fontFamily: {
         sans: ["Pretendard Variable", "Pretendard", "ui-sans-serif", "system-ui", "sans-serif"],
-        serif: ["var(--font-serif)", "Noto Serif KR", "serif"],
         mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       zIndex: { dropdown: "10", nav: "30", overlay: "40", sheet: "50" },

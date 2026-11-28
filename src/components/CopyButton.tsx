@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy } from "lucide-react";
 
 export default function CopyButton({ text, label = "복사" }: { text: string; label?: string }) {
   const [copied, setCopied] = useState(false);
@@ -13,9 +12,8 @@ export default function CopyButton({ text, label = "복사" }: { text: string; l
         setCopied(true);
         setTimeout(() => setCopied(false), 1500);
       }}
-      className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-[#33466B] px-3 text-xs font-medium text-[#E8ECF3] transition-colors duration-200 hover:bg-[#18223A]"
+      className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-[#3C3C3C] px-3 text-xs font-medium text-[#F2F2EF] transition-colors duration-200 hover:bg-[#1E1E1E]"
     >
-      {copied ? <Check className="h-3.5 w-3.5 text-white" aria-hidden /> : <Copy className="h-3.5 w-3.5" aria-hidden />}
       <span aria-live="polite">{copied ? "복사됨" : label}</span>
     </button>
   );

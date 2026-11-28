@@ -3,7 +3,6 @@
 import { signIn } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useRef, useState } from "react";
-import { CircleCheck, Loader2 } from "lucide-react";
 import FieldError from "@/components/ui/FieldError";
 
 export default function LoginForm() {
@@ -53,8 +52,7 @@ export default function LoginForm() {
   return (
     <form onSubmit={onSubmit} className="space-y-5" noValidate>
       {params.get("joined") && (
-        <p role="status" className="flex items-center gap-2 rounded-md border border-border bg-muted px-4 py-3 text-sm font-medium">
-          <CircleCheck className="h-4 w-4 shrink-0" aria-hidden /> 가입이 완료되었어요. 로그인해 주세요.
+        <p role="status" className="flex items-center gap-2 rounded-md border border-border bg-muted px-4 py-3 text-sm font-medium">  가입이 완료되었어요. 로그인해 주세요.
         </p>
       )}
       <div>
@@ -68,8 +66,7 @@ export default function LoginForm() {
           <FieldError name="login" error={error ?? undefined} />
         </div>
       </div>
-      <button type="submit" disabled={loading} className="btn-primary w-full">
-        {loading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
+      <button type="submit" disabled={loading} className="btn-primary w-full"> 
         {loading ? "로그인 중…" : "로그인"}
       </button>
     </form>

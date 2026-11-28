@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { Prisma } from "@prisma/client";
-import { Download, Folder, FolderOpen, HardDrive } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
 import { DRIVE_FOLDERS } from "@/lib/validators";
@@ -42,7 +41,6 @@ export default async function DrivePage({ searchParams }: { searchParams: { fold
 
   const folderLink = (f: string | undefined, label: string, n: number) => {
     const active = folder === f;
-    const Icon = active ? FolderOpen : Folder;
     return (
       <Link
         key={label}
@@ -53,8 +51,7 @@ export default async function DrivePage({ searchParams }: { searchParams: { fold
           active ? "bg-primary-soft font-semibold text-primary-soft-fg" : "text-secondary hover:bg-muted hover:text-foreground",
         )}
       >
-        <span className="flex items-center gap-2.5">
-          <Icon className="h-4 w-4" aria-hidden /> {label}
+        <span className="flex items-center gap-2.5"> {label}
         </span>
         <span className="tabular-nums text-xs opacity-70">{n}</span>
       </Link>
@@ -64,7 +61,6 @@ export default async function DrivePage({ searchParams }: { searchParams: { fold
   return (
     <div className="container-page py-10">
       <PageHeader
-        icon={FolderOpen}
         eyebrow="drive / archive"
         title="7기 자료 드라이브"
         description="강의자료·과제·프로젝트 문서를 폴더별로 모아두는 공간"
@@ -76,9 +72,7 @@ export default async function DrivePage({ searchParams }: { searchParams: { fold
             {folderLink(undefined, "전체", all)}
             {DRIVE_FOLDERS.map((f) => folderLink(f, f, countOf(f)))}
           </nav>
-          <div className="hidden items-center gap-3 rounded-md border border-border bg-surface p-3 text-xs text-secondary lg:flex">
-            <HardDrive className="h-4 w-4 text-tertiary" aria-hidden />
-            전체 용량 <b className="ml-auto tabular-nums text-foreground">{formatBytes(total._sum.size ?? 0)}</b>
+          <div className="hidden items-center gap-3 rounded-md border border-border bg-surface p-3 text-xs text-secondary lg:flex">  전체 용량 <b className="ml-auto tabular-nums text-foreground">{formatBytes(total._sum.size ?? 0)}</b>
           </div>
         </aside>
 
@@ -88,7 +82,6 @@ export default async function DrivePage({ searchParams }: { searchParams: { fold
 
           {files.length === 0 ? (
             <EmptyState
-              icon={FolderOpen}
               title={q ? "검색 결과가 없어요" : "이 폴더는 비어 있어요"}
               description={q ? "다른 검색어로 찾아보세요." : "위 업로드 영역에 파일을 끌어다 놓아 첫 자료를 올려보세요."}
             />
@@ -112,8 +105,8 @@ export default async function DrivePage({ searchParams }: { searchParams: { fold
                     </p>
                   </div>
                   <div className="flex shrink-0 items-center gap-1">
-                    <a href={`/api/files/${f.id}`} className="btn-icon" aria-label={`${f.name} 내려받기 (다운로드 ${f.downloads}회)`} title={`다운로드 ${f.downloads}회`}>
-                      <Download className="h-5 w-5" aria-hidden />
+                    <a href={`/api/files/${f.id}`} className="btn-ghost btn-sm" aria-label={`${f.name} 내려받기`} title={`다운로드 ${f.downloads}회`}>
+                      받기
                     </a>
                     {(f.uploader.id === user.id || user.role === "ADMIN") && <DeleteFileButton id={f.id} name={f.name} />}
                   </div>

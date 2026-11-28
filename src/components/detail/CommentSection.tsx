@@ -1,4 +1,3 @@
-import { MessageCircle, Trash2 } from "lucide-react";
 import Avatar from "@/components/ui/Avatar";
 import CommentForm from "@/components/skills/CommentForm";
 import { formatDate } from "@/lib/utils";
@@ -22,8 +21,7 @@ export default function CommentSection({
 }) {
   return (
     <section className="mt-12" aria-labelledby="comments">
-      <h2 id="comments" className="flex items-center gap-2 text-lg font-bold">
-        <MessageCircle className="h-5 w-5 text-primary" aria-hidden /> {title} <span className="tabular-nums text-sm text-tertiary">{comments.length}</span>
+      <h2 id="comments" className="flex items-center gap-2 text-lg font-bold"> {title} <span className="tabular-nums text-sm text-tertiary">{comments.length}</span>
       </h2>
       {comments.length === 0 && <p className="mt-4 text-sm text-tertiary">아직 남겨진 글이 없어요. 첫 번째로 남겨보세요.</p>}
       <ul className="mt-4 space-y-3">
@@ -37,8 +35,8 @@ export default function CommentSection({
                 </p>
                 {(c.author.id === me.id || me.role === "ADMIN") && (
                   <form action={onDelete(c.id)}>
-                    <button type="submit" aria-label="댓글 삭제" className="btn-icon h-9 w-9 hover:bg-danger-soft hover:text-danger">
-                      <Trash2 className="h-4 w-4" aria-hidden />
+                    <button type="submit" className="u-bare cursor-pointer text-sm text-tertiary hover:text-danger">
+                      삭제
                     </button>
                   </form>
                 )}

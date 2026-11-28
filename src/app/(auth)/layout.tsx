@@ -11,7 +11,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <aside className="hidden h-full flex-col justify-between rounded-lg bg-primary p-10 text-primary-fg lg:flex">
         <div>
           <p className="text-sm font-semibold opacity-80">새말새몸짓 기본학교 7기</p>
-          <h2 className="mt-4 font-serif text-3xl font-medium leading-snug">
+          <h2 className="mt-4 font-display text-3xl leading-snug">
             동지들의 배움이
             <br />
             쌓이는 곳

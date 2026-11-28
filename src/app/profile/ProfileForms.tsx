@@ -5,14 +5,12 @@ import { useSession } from "next-auth/react";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import SubmitButton from "@/components/SubmitButton";
-import { CircleCheck, KeyRound, UserRound } from "lucide-react";
 import { changePassword, updateProfile, type FormState } from "./actions";
 
 function Status({ state }: { state: FormState }) {
   if (state.ok)
     return (
-      <p role="status" className="flex items-center gap-1.5 text-sm font-medium text-success">
-        <CircleCheck className="h-4 w-4" aria-hidden /> {state.ok}
+      <p role="status" className="flex items-center gap-1.5 text-sm font-medium text-success"> {state.ok}
       </p>
     );
   if (state.error) return <p role="alert" className="field-error mt-0">{state.error}</p>;
@@ -40,7 +38,7 @@ export default function ProfileForms({
   return (
     <div className="space-y-6">
       <form action={profileAction} className="card space-y-5 p-6 sm:p-8">
-        <h2 className="flex items-center gap-2 font-bold"><UserRound className="h-5 w-5 text-primary" aria-hidden /> 기본 정보</h2>
+        <h2 className="flex items-center gap-2 font-bold">  기본 정보</h2>
         <div>
           <label htmlFor="name" className="label">이름</label>
           <input id="name" name="name" defaultValue={user.name} required className="input" />
@@ -60,7 +58,7 @@ export default function ProfileForms({
       </form>
 
       <form action={pwAction} className="card space-y-5 p-6 sm:p-8">
-        <h2 className="flex items-center gap-2 font-bold"><KeyRound className="h-5 w-5 text-primary" aria-hidden /> 비밀번호 변경</h2>
+        <h2 className="flex items-center gap-2 font-bold">  비밀번호 변경</h2>
         <div>
           <label htmlFor="current" className="label">현재 비밀번호</label>
           <input id="current" name="current" type="password" required autoComplete="current-password" className="input" />

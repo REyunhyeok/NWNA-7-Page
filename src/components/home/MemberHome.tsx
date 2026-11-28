@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight, FileUp, FolderOpen, Globe, Heart, MessageCircle, Plus, Sparkles, Users } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { SKILL_CATEGORIES, type SkillCategory } from "@/lib/validators";
 import { formatBytes, formatDate } from "@/lib/utils";
@@ -15,15 +14,14 @@ function greeting() {
   return "좋은 저녁이에요";
 }
 
-function SectionHead({ title, href, icon: Icon }: { title: string; href: string; icon: typeof Sparkles }) {
+function SectionHead({ title, href }: { title: string; href: string }) {
   return (
     <div className="flex items-center justify-between border-b border-border pb-2">
-      <h2 className="text-lg font-bold" data-icon={Icon.displayName}>
+      <h2 className="text-lg font-bold">
         {title}
       </h2>
       <Link href={href} className="inline-flex h-9 cursor-pointer items-center gap-1 rounded-lg px-2 text-sm text-secondary transition-colors duration-200 hover:bg-muted hover:text-foreground">
-        전체 보기 <ArrowRight className="h-4 w-4" aria-hidden />
-      </Link>
+        전체 보기 </Link>
     </div>
   );
 }
@@ -49,20 +47,17 @@ export default async function MemberHome({ user }: { user: { id: string; name: s
       {/* 인사 + 빠른 실행 */}
       <section className="flex flex-col gap-6 border-b border-foreground pb-6 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h1 className="font-serif text-3xl font-medium tracking-tight sm:text-4xl">
+          <h1 className="font-display text-3xl sm:text-4xl">
             {greeting()}, {user.name}님
           </h1>
           <p className="mt-1.5 text-secondary">오늘 동지들은 무엇을 나눴을까요?</p>
         </div>
         <div className="grid grid-cols-3 gap-2 sm:flex">
-          <Link href="/skills/new" className="btn-primary">
-            <Plus className="h-4 w-4" aria-hidden /> <span className="hidden sm:inline">스킬 공유</span><span className="sm:hidden">스킬</span>
+          <Link href="/skills/new" className="btn-primary"> <span className="hidden sm:inline">스킬 공유</span><span className="sm:hidden">스킬</span>
           </Link>
-          <Link href="/sites/new" className="btn-ghost">
-            <Globe className="h-4 w-4" aria-hidden /> <span className="hidden sm:inline">홈페이지 소개</span><span className="sm:hidden">홈피</span>
+          <Link href="/sites/new" className="btn-ghost"> <span className="hidden sm:inline">홈페이지 소개</span><span className="sm:hidden">홈피</span>
           </Link>
-          <Link href="/drive" className="btn-ghost">
-            <FileUp className="h-4 w-4" aria-hidden /> <span className="hidden sm:inline">파일 올리기</span><span className="sm:hidden">파일</span>
+          <Link href="/drive" className="btn-ghost"> <span className="hidden sm:inline">파일 올리기</span><span className="sm:hidden">파일</span>
           </Link>
         </div>
       </section>
@@ -74,33 +69,29 @@ export default async function MemberHome({ user }: { user: { id: string; name: s
         >
           <span>
             <b>프로필을 채워주세요.</b> 한 줄 소개와 GitHub를 적으면 동지들이 나를 더 쉽게 찾을 수 있어요.
-          </span>
-          <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
-        </Link>
+          </span> </Link>
       )}
 
       {/* 지표 */}
       <dl className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[
-          { k: "동지", v: members, href: "/members", icon: Users },
-          { k: "AI 스킬", v: skillCount, href: "/skills", icon: Sparkles },
-          { k: "홈페이지", v: siteCount, href: "/sites", icon: Globe },
-          { k: "자료", v: fileCount, href: "/drive", icon: FolderOpen },
-        ].map(({ k, v, href, icon: Icon }) => (
+          { k: "동지", v: members, href: "/members" },
+          { k: "AI 스킬", v: skillCount, href: "/skills" },
+          { k: "홈페이지", v: siteCount, href: "/sites" },
+          { k: "자료", v: fileCount, href: "/drive" },
+        ].map(({ k, v, href }) => (
           <Link key={k} href={href} className="card-interactive flex items-center justify-between p-4">
             <div>
               <dt className="text-xs text-secondary">{k}</dt>
               <dd className="mt-1 tabular-nums text-2xl font-semibold">{v}</dd>
-            </div>
-            <Icon className="h-5 w-5 text-tertiary" aria-hidden />
-          </Link>
+            </div> </Link>
         ))}
       </dl>
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[1.4fr_1fr]">
         {/* 최근 스킬 */}
         <section>
-          <SectionHead title="최근 AI 스킬" href="/skills" icon={Sparkles} />
+          <SectionHead title="최근 AI 스킬" href="/skills" />
           {skills.length === 0 ? (
             <p className="mt-4 rounded-lg border border-dashed border-border-strong p-6 text-sm text-secondary">아직 스킬이 없어요. 첫 스킬을 공유해 보세요!</p>
           ) : (
@@ -116,8 +107,8 @@ export default async function MemberHome({ user }: { user: { id: string; name: s
                       <p className="mt-1 truncate text-sm text-secondary">{s.summary}</p>
                     </div>
                     <div className="hidden shrink-0 items-center gap-3 tabular-nums text-xs text-tertiary sm:flex">
-                      <span className="flex items-center gap-1"><Heart className="h-3.5 w-3.5" aria-label="좋아요" /> {s._count.likes}</span>
-                      <span className="flex items-center gap-1"><MessageCircle className="h-3.5 w-3.5" aria-label="댓글" /> {s._count.comments}</span>
+                      <span>좋아요 {s._count.likes}</span>
+                      <span>댓글 {s._count.comments}</span>
                     </div>
                   </Link>
                 </li>
@@ -128,7 +119,7 @@ export default async function MemberHome({ user }: { user: { id: string; name: s
 
         {/* 새 동지 */}
         <section>
-          <SectionHead title="새로 합류한 동지" href="/members" icon={Users} />
+          <SectionHead title="새로 합류한 동지" href="/members" />
           <ul className="mt-4 grid gap-2">
             {newMembers.map((m) => (
               <li key={m.id} className="flex items-center gap-3 rounded-md border border-border bg-surface px-3 py-2.5">
@@ -146,7 +137,7 @@ export default async function MemberHome({ user }: { user: { id: string; name: s
 
         {/* 최근 홈페이지 */}
         <section>
-          <SectionHead title="최근 소개된 홈페이지" href="/sites" icon={Globe} />
+          <SectionHead title="최근 소개된 홈페이지" href="/sites" />
           {sites.length === 0 ? (
             <p className="mt-4 rounded-lg border border-dashed border-border-strong p-6 text-sm text-secondary">첫 번째로 내 홈페이지를 소개해 보세요!</p>
           ) : (
@@ -166,7 +157,7 @@ export default async function MemberHome({ user }: { user: { id: string; name: s
 
         {/* 최근 자료 */}
         <section>
-          <SectionHead title="최근 올라온 자료" href="/drive" icon={FolderOpen} />
+          <SectionHead title="최근 올라온 자료" href="/drive" />
           {files.length === 0 ? (
             <p className="mt-4 rounded-lg border border-dashed border-border-strong p-6 text-sm text-secondary">아직 올라온 자료가 없어요.</p>
           ) : (

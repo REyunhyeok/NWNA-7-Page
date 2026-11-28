@@ -6,7 +6,6 @@ import { requireUser } from "@/lib/auth";
 import { formatDate, parseTags } from "@/lib/utils";
 import ConfirmButton from "@/components/ConfirmButton";
 import { SiteThumb, hostOf } from "@/components/sites/SiteCard";
-import { CalendarDays, ExternalLink, Eye, Github, Pencil, Trash2 } from "lucide-react";
 import Avatar from "@/components/ui/Avatar";
 import BackLink from "@/components/detail/BackLink";
 import LikeButton from "@/components/detail/LikeButton";
@@ -49,7 +48,7 @@ export default async function SiteDetailPage({ params }: Params) {
         <SiteThumb title={site.title} className="h-40 sm:h-52" />
         <div className="p-6 sm:p-8">
           <p className="tabular-nums text-xs text-tertiary">{hostOf(site.url)}</p>
-          <h1 className="mt-1 font-serif text-3xl font-medium tracking-tight sm:text-4xl">{site.title}</h1>
+          <h1 className="mt-1 font-display text-3xl sm:text-4xl">{site.title}</h1>
           <p className="mt-2 text-lg text-secondary">{site.summary}</p>
 
           {parseTags(site.techStack).length > 0 && (
@@ -64,11 +63,9 @@ export default async function SiteDetailPage({ params }: Params) {
 
           <div className="mt-6 flex flex-col gap-2 sm:flex-row">
             <a href={site.url} target="_blank" rel="noopener noreferrer" className="btn-primary">
-              홈페이지 방문하기 <ExternalLink className="h-4 w-4" aria-hidden />
-            </a>
+              홈페이지 방문하기 </a>
             {site.repoUrl && (
-              <a href={site.repoUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost">
-                <Github className="h-4 w-4" aria-hidden /> GitHub 저장소
+              <a href={site.repoUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost">  GitHub 저장소
               </a>
             )}
           </div>
@@ -82,8 +79,8 @@ export default async function SiteDetailPage({ params }: Params) {
                 </a>
               )}
             </span>
-            <span className="flex items-center gap-1.5 tabular-nums text-xs"><CalendarDays className="h-4 w-4" aria-hidden /> {formatDate(site.createdAt)}</span>
-            <span className="flex items-center gap-1.5 tabular-nums text-xs"><Eye className="h-4 w-4" aria-label="조회수" /> {site.views}</span>
+            <span className="tabular-nums text-xs">{formatDate(site.createdAt)}</span>
+            <span className="tabular-nums text-xs">조회 {site.views}</span>
           </div>
         </div>
       </article>
@@ -97,12 +94,10 @@ export default async function SiteDetailPage({ params }: Params) {
         <LikeButton action={toggleSiteLike.bind(null, site.id)} liked={liked} count={site._count.likes} />
         {canEdit && (
           <div className="ml-auto flex gap-2">
-            <Link href={`/sites/${site.id}/edit`} className="btn-ghost">
-              <Pencil className="h-4 w-4" aria-hidden /> 수정
+            <Link href={`/sites/${site.id}/edit`} className="btn-ghost">  수정
             </Link>
             <form action={deleteSite.bind(null, site.id)}>
-              <ConfirmButton message="이 홈페이지 소개를 삭제할까요?" className="btn-danger">
-                <Trash2 className="h-4 w-4" aria-hidden /> 삭제
+              <ConfirmButton message="이 홈페이지 소개를 삭제할까요?" className="btn-danger">  삭제
               </ConfirmButton>
             </form>
           </div>

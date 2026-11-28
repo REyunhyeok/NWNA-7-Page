@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { Site } from "@prisma/client";
-import { Eye, Heart, MessageCircle } from "lucide-react";
 import { parseTags } from "@/lib/utils";
 import Avatar from "@/components/ui/Avatar";
 
@@ -23,7 +22,7 @@ export function SiteThumb({ title, className = "h-32" }: { title: string; classN
   const idx = Array.from(title).reduce((a, c) => a + c.charCodeAt(0), 0) % palettes.length;
   return (
     <div aria-hidden className={`relative grid place-items-center overflow-hidden ${palettes[idx]} ${className}`}>
-            <span className="relative font-serif text-4xl font-medium text-white">{Array.from(title)[0]}</span>
+            <span className="relative font-display text-4xl text-white">{Array.from(title)[0]}</span>
     </div>
   );
 }
@@ -50,9 +49,9 @@ export default function SiteCard({ site }: Props) {
             <span className="truncate">{site.author.name}</span>
           </span>
           <span className="flex shrink-0 gap-3 tabular-nums text-tertiary">
-            <span className="flex items-center gap-1"><Heart className="h-3.5 w-3.5" aria-label="좋아요" />{site._count.likes}</span>
-            <span className="flex items-center gap-1"><MessageCircle className="h-3.5 w-3.5" aria-label="피드백" />{site._count.comments}</span>
-            <span className="flex items-center gap-1"><Eye className="h-3.5 w-3.5" aria-label="조회수" />{site.views}</span>
+            <span>좋아요 {site._count.likes}</span>
+            <span>댓글 {site._count.comments}</span>
+            <span>조회 {site.views}</span>
           </span>
         </div>
       </div>

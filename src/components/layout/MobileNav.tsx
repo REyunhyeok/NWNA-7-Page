@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { Menu, X } from "lucide-react";
 import { MAIN_ACTION, isActive, navFor } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
@@ -31,12 +30,11 @@ export default function MobileNav({ loggedIn }: { loggedIn: boolean }) {
     <div className="lg:hidden">
       <button
         type="button"
-        className="nav__toggle inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md border border-border-strong text-foreground"
-        aria-label={open ? "메뉴 닫기" : "메뉴 열기"}
+        className="nav__toggle btn-ghost h-11 px-5"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
       >
-        <Menu className="h-5 w-5" aria-hidden />
+        메뉴
       </button>
 
       {/* 상단바 기준이 아닌 화면 전체를 덮도록 body 로 포털 */}
@@ -46,8 +44,8 @@ export default function MobileNav({ loggedIn }: { loggedIn: boolean }) {
           <div role="dialog" aria-modal="true" aria-label="메뉴" className="fixed inset-0 z-sheet flex flex-col bg-background" onClick={() => setOpen(false)}>
             <div className="container-page flex h-16 shrink-0 items-center justify-between border-b border-border">
               <span className="text-sm font-semibold text-tertiary">메뉴</span>
-              <button type="button" className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md border border-border-strong" aria-label="메뉴 닫기" onClick={() => setOpen(false)}>
-                <X className="h-5 w-5" aria-hidden />
+              <button type="button" className="btn-ghost h-11 px-5" onClick={() => setOpen(false)}>
+                닫기
               </button>
             </div>
             <nav aria-label="모바일 메뉴" className="container-page flex-1 overflow-y-auto">

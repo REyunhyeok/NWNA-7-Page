@@ -8,7 +8,7 @@ export default function Logo() {
       <Image src="/emblem.png" alt="" width={24} height={23} className="h-6 w-auto dark:invert" priority />
       <span className="whitespace-nowrap">
         <span className="text-sm font-medium text-tertiary">새말새몸짓 </span>
-        <span className="font-serif text-[17px] font-medium tracking-tight">기본학교 7기</span>
+        <span className="font-display text-[17px]">기본학교 7기</span>
       </span>
     </Link>
   );

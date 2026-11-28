@@ -5,12 +5,10 @@ import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
 import { SKILL_CATEGORIES, type SkillCategory } from "@/lib/validators";
 import { formatDate, parseTags } from "@/lib/utils";
-import { CalendarDays, ExternalLink, Eye, Pencil, Trash2 } from "lucide-react";
 import Avatar from "@/components/ui/Avatar";
 import BackLink from "@/components/detail/BackLink";
 import LikeButton from "@/components/detail/LikeButton";
 import CommentSection from "@/components/detail/CommentSection";
-import { CATEGORY_ICONS } from "@/components/skills/categoryIcons";
 import CopyButton from "@/components/CopyButton";
 import ConfirmButton from "@/components/ConfirmButton";
 import { addComment, deleteComment, deleteSkill, toggleLike } from "../actions";
@@ -39,7 +37,6 @@ export default async function SkillDetailPage({ params }: Params) {
   }));
   const canEdit = skill.author.id === user.id || user.role === "ADMIN";
 
-  const CatIcon = CATEGORY_ICONS[skill.category as SkillCategory];
 
   return (
     <div className="container-page max-w-4xl py-8">
@@ -47,8 +44,7 @@ export default async function SkillDetailPage({ params }: Params) {
 
       <header className="mt-4">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="badge-primary">
-            {CatIcon && <CatIcon className="h-3 w-3" aria-hidden />}
+          <span className="badge-primary"> 
             {SKILL_CATEGORIES[skill.category as SkillCategory]}
           </span>
           {parseTags(skill.tags).map((t) => (
@@ -57,28 +53,27 @@ export default async function SkillDetailPage({ params }: Params) {
             </Link>
           ))}
         </div>
-        <h1 className="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">{skill.title}</h1>
+        <h1 className="mt-3 font-display text-3xl sm:text-4xl">{skill.title}</h1>
         <p className="mt-2 text-lg text-secondary">{skill.summary}</p>
         <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-secondary">
           <span className="flex items-center gap-2">
             <Avatar name={skill.author.name} size="sm" /> <b className="text-foreground">{skill.author.name}</b>
           </span>
-          <span className="flex items-center gap-1.5 font-mono text-xs"><CalendarDays className="h-4 w-4" aria-hidden /> {formatDate(skill.createdAt)}</span>
-          <span className="flex items-center gap-1.5 font-mono text-xs"><Eye className="h-4 w-4" aria-label="조회수" /> {skill.views}</span>
+          <span className="tabular-nums text-xs">{formatDate(skill.createdAt)}</span>
+          <span className="tabular-nums text-xs">조회 {skill.views}</span>
           {skill.sourceUrl && (
             <a href={skill.sourceUrl} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1">
-              참고 링크 <ExternalLink className="h-3.5 w-3.5" aria-hidden />
-            </a>
+              참고 링크 </a>
           )}
         </div>
       </header>
 
-      <section aria-label="프롬프트 본문" className="mt-8 overflow-hidden rounded-lg border border-[#22304D] bg-[#0B1220]">
-        <div className="flex items-center justify-between border-b border-[#22304D] py-2 pl-4 pr-2">
-          <span className="text-xs font-medium text-[#B4BCCB]">프롬프트 본문</span>
+      <section aria-label="프롬프트 본문" className="mt-8 overflow-hidden rounded-lg border border-[#2A2A2A] bg-[#111111]">
+        <div className="flex items-center justify-between border-b border-[#2A2A2A] py-2 pl-4 pr-2">
+          <span className="text-xs font-medium text-[#BDBDB8]">프롬프트 본문</span>
           <CopyButton text={skill.content} label="프롬프트 복사" />
         </div>
-        <pre className="max-h-[60vh] overflow-auto whitespace-pre-wrap break-words p-5 font-sans text-[15px] leading-relaxed text-[#E8ECF3]">
+        <pre className="max-h-[60vh] overflow-auto whitespace-pre-wrap break-words p-5 font-sans text-[15px] leading-relaxed text-[#F2F2EF]">
           {skill.content}
         </pre>
       </section>
@@ -87,12 +82,10 @@ export default async function SkillDetailPage({ params }: Params) {
         <LikeButton action={toggleLike.bind(null, skill.id)} liked={liked} count={skill._count.likes} />
         {canEdit && (
           <div className="ml-auto flex gap-2">
-            <Link href={`/skills/${skill.id}/edit`} className="btn-ghost">
-              <Pencil className="h-4 w-4" aria-hidden /> 수정
+            <Link href={`/skills/${skill.id}/edit`} className="btn-ghost">  수정
             </Link>
             <form action={deleteSkill.bind(null, skill.id)}>
-              <ConfirmButton message="이 스킬을 삭제할까요?" className="btn-danger">
-                <Trash2 className="h-4 w-4" aria-hidden /> 삭제
+              <ConfirmButton message="이 스킬을 삭제할까요?" className="btn-danger">  삭제
               </ConfirmButton>
             </form>
           </div>

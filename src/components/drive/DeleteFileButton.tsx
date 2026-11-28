@@ -2,7 +2,6 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Loader2, Trash2 } from "lucide-react";
 
 export default function DeleteFileButton({ id, name }: { id: string; name: string }) {
   const router = useRouter();
@@ -13,7 +12,7 @@ export default function DeleteFileButton({ id, name }: { id: string; name: strin
       type="button"
       disabled={busy}
       aria-label={`${name} 삭제`}
-      className="btn-icon hover:bg-danger-soft hover:text-danger disabled:opacity-50"
+      className="btn-danger btn-sm"
       onClick={async () => {
         if (!confirm(`'${name}' 파일을 삭제할까요? 되돌릴 수 없습니다.`)) return;
         setBusy(true);
@@ -23,7 +22,7 @@ export default function DeleteFileButton({ id, name }: { id: string; name: strin
         router.refresh();
       }}
     >
-      {busy ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <Trash2 className="h-5 w-5" aria-hidden />}
+      {busy ? "삭제 중…" : "삭제"}
     </button>
   );
 }

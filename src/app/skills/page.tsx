@@ -6,11 +6,9 @@ import { requireUser } from "@/lib/auth";
 import { SKILL_CATEGORIES, type SkillCategory } from "@/lib/validators";
 import PageHeader from "@/components/ui/PageHeader";
 import SkillCard from "@/components/skills/SkillCard";
-import { CATEGORY_ICONS } from "@/components/skills/categoryIcons";
 import EmptyState from "@/components/ui/EmptyState";
 import SearchForm from "@/components/ui/SearchForm";
 import SortTabs from "@/components/ui/SortTabs";
-import { Plus, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "AI 스킬" };
@@ -54,13 +52,11 @@ export default async function SkillsPage({ searchParams }: { searchParams: Searc
   return (
     <div className="container-page py-10">
       <PageHeader
-        icon={Sparkles}
         eyebrow="skills / prompts"
         title="AI 스킬 공유"
         description="동지들이 검증한 프롬프트·Claude 스킬·에이전트 워크플로우를 찾아 바로 복사해 쓰세요."
         action={
-          <Link href="/skills/new" className="btn-primary w-full sm:w-auto">
-            <Plus className="h-4 w-4" aria-hidden /> 스킬 공유하기
+          <Link href="/skills/new" className="btn-primary w-full sm:w-auto">  스킬 공유하기
           </Link>
         }
       />
@@ -71,10 +67,8 @@ export default async function SkillsPage({ searchParams }: { searchParams: Searc
             전체
           </Link>
           {Object.entries(SKILL_CATEGORIES).map(([key, label]) => {
-            const Icon = CATEGORY_ICONS[key as SkillCategory];
             return (
-              <Link key={key} href={href({ category: key })} aria-current={category === key ? "page" : undefined} className={cn("chip shrink-0", category === key && "chip-active")}>
-                <Icon className="h-4 w-4" aria-hidden /> {label}
+              <Link key={key} href={href({ category: key })} aria-current={category === key ? "page" : undefined} className={cn("chip shrink-0", category === key && "chip-active")}> {label}
               </Link>
             );
           })}
@@ -96,10 +90,9 @@ export default async function SkillsPage({ searchParams }: { searchParams: Searc
       <div className="mt-5">
         {skills.length === 0 ? (
           <EmptyState
-            icon={Sparkles}
             title={q || category ? "조건에 맞는 스킬이 없어요" : "아직 공유된 스킬이 없어요"}
             description={q || category ? "다른 검색어나 카테고리로 찾아보세요." : "내가 자주 쓰는 프롬프트 하나로 시작해 보세요."}
-            action={<Link href="/skills/new" className="btn-primary"><Plus className="h-4 w-4" aria-hidden /> 첫 스킬 공유하기</Link>}
+            action={<Link href="/skills/new" className="btn-primary">  첫 스킬 공유하기</Link>}
           />
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

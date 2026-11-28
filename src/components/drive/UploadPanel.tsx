@@ -4,7 +4,6 @@ import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { upload as blobUpload } from "@vercel/blob/client";
 import { DRIVE_FOLDERS } from "@/lib/validators";
-import { FileCheck2, Loader2, UploadCloud } from "lucide-react";
 import { cn, formatBytes } from "@/lib/utils";
 
 export default function UploadPanel({
@@ -121,8 +120,7 @@ export default function UploadPanel({
       >
         <input ref={inputRef} type="file" className="hidden" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
         <span className={cn("grid h-10 w-10 place-items-center rounded-md", file ? "bg-success-soft text-success" : "bg-muted text-secondary")}>
-          {file ? <FileCheck2 className="h-5 w-5" aria-hidden /> : <UploadCloud className="h-5 w-5" aria-hidden />}
-        </span>
+          </span>
         {file ? (
           <p className="max-w-full truncate">
             <b>{file.name}</b> <span className="tabular-nums text-xs text-tertiary">({formatBytes(file.size)})</span>
@@ -143,9 +141,9 @@ export default function UploadPanel({
         <input id="upload-desc" name="description" maxLength={200} className="input" placeholder="간단한 설명 (선택)" />
         <button type="submit" disabled={!file || progress !== null} className="btn-primary shrink-0">
           {progress !== null ? (
-            <><Loader2 className="h-4 w-4 animate-spin" aria-hidden /> {progress}%</>
+            <> {progress}%</>
           ) : (
-            <><UploadCloud className="h-4 w-4" aria-hidden /> 업로드</>
+            <>  업로드</>
           )}
         </button>
       </div>
