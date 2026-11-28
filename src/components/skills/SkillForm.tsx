@@ -17,11 +17,11 @@ export default function SkillForm({ action, initial, submitLabel }: Props) {
   const e = state.errors ?? {};
 
   return (
-    <form action={formAction} className="card space-y-5">
+    <form action={formAction} className="card space-y-6 p-6 sm:p-8">
       <div>
         <label htmlFor="title" className="label">제목</label>
         <input id="title" name="title" defaultValue={initial?.title} required className="input" placeholder="예: 논문 3줄 요약 프롬프트" />
-        {e.title && <p className="field-error">{e.title}</p>}
+        {e.title && <p role="alert" className="field-error">{e.title}</p>}
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
@@ -34,7 +34,7 @@ export default function SkillForm({ action, initial, submitLabel }: Props) {
           </select>
         </div>
         <div>
-          <label htmlFor="tags" className="label">태그 <span className="font-normal text-zinc-400">(쉼표로 구분, 최대 8개)</span></label>
+          <label htmlFor="tags" className="label">태그 <span className="hint">(쉼표로 구분, 최대 8개)</span></label>
           <input id="tags" name="tags" defaultValue={initial?.tags} className="input font-mono" placeholder="claude, 요약, 리서치" />
         </div>
       </div>
@@ -42,7 +42,7 @@ export default function SkillForm({ action, initial, submitLabel }: Props) {
       <div>
         <label htmlFor="summary" className="label">한 줄 설명</label>
         <input id="summary" name="summary" defaultValue={initial?.summary} required className="input" placeholder="이 스킬로 무엇을 할 수 있나요?" />
-        {e.summary && <p className="field-error">{e.summary}</p>}
+        {e.summary && <p role="alert" className="field-error">{e.summary}</p>}
       </div>
 
       <div>
@@ -56,17 +56,17 @@ export default function SkillForm({ action, initial, submitLabel }: Props) {
           className="input font-mono text-[13px] leading-relaxed"
           placeholder={"동지들이 그대로 복사해 쓸 수 있도록 프롬프트 전문이나 SKILL.md 내용을 붙여넣으세요.\n\n사용 팁이나 예시 출력도 함께 적어주면 좋아요."}
         />
-        {e.content && <p className="field-error">{e.content}</p>}
+        {e.content && <p role="alert" className="field-error">{e.content}</p>}
       </div>
 
       <div>
-        <label htmlFor="sourceUrl" className="label">참고 링크 <span className="font-normal text-zinc-400">(선택)</span></label>
+        <label htmlFor="sourceUrl" className="label">참고 링크 <span className="hint">(선택)</span></label>
         <input id="sourceUrl" name="sourceUrl" type="url" defaultValue={initial?.sourceUrl ?? ""} className="input" placeholder="https://github.com/..." />
-        {e.sourceUrl && <p className="field-error">{e.sourceUrl}</p>}
+        {e.sourceUrl && <p role="alert" className="field-error">{e.sourceUrl}</p>}
       </div>
 
       <div className="flex justify-end">
-        <SubmitButton className="btn-brand" pendingText="저장 중…">{submitLabel}</SubmitButton>
+        <SubmitButton className="btn-primary" pendingText="저장 중…">{submitLabel}</SubmitButton>
       </div>
     </form>
   );

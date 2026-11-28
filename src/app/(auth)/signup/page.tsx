@@ -10,21 +10,19 @@ export const metadata: Metadata = {
 };
 
 export default async function SignupPage() {
-  if (await getSession()) redirect("/skills");
+  if (await getSession()) redirect("/");
 
   return (
     <>
-      <div className="mb-8 text-center">
-        <p className="font-mono text-xs uppercase tracking-widest text-brand-600">join cohort 7</p>
-        <h1 className="mt-2 text-2xl font-bold">기본학교 7기 가입</h1>
-        <p className="mt-1 text-sm text-zinc-500">운영진에게 받은 7기 인증 코드가 필요합니다.</p>
-      </div>
-      <div className="card">
+      <p className="eyebrow">join cohort 7</p>
+      <h1 className="mt-2 text-3xl font-bold tracking-tight">기본학교 7기 합류하기</h1>
+      <p className="mt-2 text-secondary">운영진에게 받은 7기 인증 코드가 필요해요.</p>
+      <div className="mt-8">
         <SignupForm />
       </div>
-      <p className="mt-6 text-center text-sm text-zinc-500">
+      <p className="mt-8 text-sm text-secondary">
         이미 계정이 있나요?{" "}
-        <Link href="/login" className="font-medium text-brand-600 hover:underline">로그인</Link>
+        <Link href="/login" className="link">로그인</Link>
       </p>
     </>
   );

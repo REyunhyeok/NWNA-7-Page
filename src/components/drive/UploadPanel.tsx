@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { upload as blobUpload } from "@vercel/blob/client";
 import { DRIVE_FOLDERS } from "@/lib/validators";
+import { FileCheck2, Loader2, UploadCloud } from "lucide-react";
 import { cn, formatBytes } from "@/lib/utils";
 
 export default function UploadPanel({
@@ -93,9 +94,18 @@ export default function UploadPanel({
   }
 
   return (
-    <form onSubmit={upload} className="card space-y-3">
+    <form onSubmit={upload} className="card space-y-3 p-4" aria-label="파일 업로드">
       <div
+        role="button"
+        tabIndex={0}
+        aria-label="업로드할 파일 선택 (끌어다 놓기 가능)"
         onClick={() => inputRef.current?.click()}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            inputRef.current?.click();
+          }
+        }}
         onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
         onDragLeave={() => setDragging(false)}
         onDrop={(e) => {
@@ -105,34 +115,47 @@ export default function UploadPanel({
           if (f) setFile(f);
         }}
         className={cn(
-          "cursor-pointer rounded-lg border-2 border-dashed px-4 py-6 text-center text-sm transition",
-          dragging ? "border-brand-500 bg-brand-50" : "border-zinc-200 hover:border-zinc-300",
+          "flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 border-dashed px-4 py-7 text-center text-sm transition-colors duration-200",
+          dragging ? "border-primary bg-primary-soft" : "border-border hover:border-primary/50 hover:bg-muted/50",
         )}
       >
         <input ref={inputRef} type="file" className="hidden" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+        <span className={cn("grid h-10 w-10 place-items-center rounded-xl", file ? "bg-success-soft text-success" : "bg-muted text-secondary")}>
+          {file ? <FileCheck2 className="h-5 w-5" aria-hidden /> : <UploadCloud className="h-5 w-5" aria-hidden />}
+        </span>
         {file ? (
-          <p><b>{file.name}</b> <span className="font-mono text-xs text-zinc-500">({formatBytes(file.size)})</span></p>
+          <p className="max-w-full truncate">
+            <b>{file.name}</b> <span className="font-mono text-xs text-tertiary">({formatBytes(file.size)})</span>
+          </p>
         ) : (
-          <p className="text-zinc-500">여기로 파일을 끌어다 놓거나 <span className="text-brand-600 underline">클릭해서 선택</span>하세요</p>
+          <p className="text-secondary">
+            파일을 끌어다 놓거나 <span className="font-medium text-primary">클릭해서 선택</span>하세요
+          </p>
         )}
       </div>
 
       <div className="flex flex-col gap-2 sm:flex-row">
-        <select name="folder" defaultValue={defaultFolder} className="input sm:w-36">
+        <label htmlFor="upload-folder" className="sr-only">폴더</label>
+        <select id="upload-folder" name="folder" defaultValue={defaultFolder} className="input cursor-pointer sm:w-36">
           {DRIVE_FOLDERS.map((f) => <option key={f}>{f}</option>)}
         </select>
-        <input name="description" maxLength={200} className="input" placeholder="간단한 설명 (선택)" />
-        <button type="submit" disabled={!file || progress !== null} className="btn-brand shrink-0">
-          {progress !== null ? `${progress}%` : "업로드"}
+        <label htmlFor="upload-desc" className="sr-only">설명</label>
+        <input id="upload-desc" name="description" maxLength={200} className="input" placeholder="간단한 설명 (선택)" />
+        <button type="submit" disabled={!file || progress !== null} className="btn-primary shrink-0">
+          {progress !== null ? (
+            <><Loader2 className="h-4 w-4 animate-spin" aria-hidden /> {progress}%</>
+          ) : (
+            <><UploadCloud className="h-4 w-4" aria-hidden /> 업로드</>
+          )}
         </button>
       </div>
 
       {progress !== null && (
-        <div className="h-1.5 overflow-hidden rounded-full bg-zinc-100">
-          <div className="h-full bg-brand-600 transition-all" style={{ width: `${progress}%` }} />
+        <div role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} className="h-1.5 overflow-hidden rounded-full bg-muted">
+          <div className="h-full bg-primary transition-all duration-200" style={{ width: `${progress}%` }} />
         </div>
       )}
-      {error && <p className="field-error">{error}</p>}
+      {error && <p role="alert" className="field-error">{error}</p>}
     </form>
   );
 }

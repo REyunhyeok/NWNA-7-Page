@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { Send } from "lucide-react";
 import SubmitButton from "@/components/SubmitButton";
 
 export default function CommentForm({
@@ -20,8 +21,11 @@ export default function CommentForm({
       }}
       className="mt-4 flex gap-2"
     >
-      <input name="body" required maxLength={1000} className="input" placeholder={placeholder} />
-      <SubmitButton className="btn-primary shrink-0" pendingText="등록 중">등록</SubmitButton>
+      <label htmlFor="comment-body" className="sr-only">댓글</label>
+      <input id="comment-body" name="body" required maxLength={1000} className="input" placeholder={placeholder} />
+      <SubmitButton className="btn-primary shrink-0" pendingText="등록 중">
+        <Send className="h-4 w-4" aria-hidden /> 등록
+      </SubmitButton>
     </form>
   );
 }

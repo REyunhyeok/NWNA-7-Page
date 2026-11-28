@@ -4,8 +4,13 @@ import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
 import { SKILL_CATEGORIES, type SkillCategory } from "@/lib/validators";
-import PageHeader from "@/components/PageHeader";
+import PageHeader from "@/components/ui/PageHeader";
 import SkillCard from "@/components/skills/SkillCard";
+import { CATEGORY_ICONS } from "@/components/skills/categoryIcons";
+import EmptyState from "@/components/ui/EmptyState";
+import SearchForm from "@/components/ui/SearchForm";
+import SortTabs from "@/components/ui/SortTabs";
+import { Plus, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "AI 스킬" };
@@ -49,48 +54,61 @@ export default async function SkillsPage({ searchParams }: { searchParams: Searc
   return (
     <div className="container-page py-10">
       <PageHeader
+        icon={Sparkles}
         eyebrow="skills / prompts"
-        title="AI 스킬 툴 공유"
+        title="AI 스킬 공유"
         description="동지들이 검증한 프롬프트·Claude 스킬·에이전트 워크플로우를 찾아 바로 복사해 쓰세요."
-        action={<Link href="/skills/new" className="btn-brand">+ 스킬 공유하기</Link>}
+        action={
+          <Link href="/skills/new" className="btn-primary w-full sm:w-auto">
+            <Plus className="h-4 w-4" aria-hidden /> 스킬 공유하기
+          </Link>
+        }
       />
 
-      <div className="mt-6 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-wrap gap-1.5">
-          <Link href={href({ category: undefined })} className={cn("badge px-3 py-1.5", !category && "bg-zinc-900 text-white")}>
+      <div className="mt-8 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <nav aria-label="카테고리" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 lg:mx-0 lg:flex-wrap lg:px-0 lg:pb-0">
+          <Link href={href({ category: undefined })} aria-current={!category ? "page" : undefined} className={cn("chip shrink-0", !category && "chip-active")}>
             전체
           </Link>
-          {Object.entries(SKILL_CATEGORIES).map(([key, label]) => (
-            <Link key={key} href={href({ category: key })} className={cn("badge px-3 py-1.5", category === key && "bg-zinc-900 text-white")}>
-              {label}
-            </Link>
-          ))}
-        </div>
-        <form className="flex gap-2" action="/skills">
-          {category && <input type="hidden" name="category" value={category} />}
-          <input type="hidden" name="sort" value={sort} />
-          <input name="q" defaultValue={q} placeholder="제목, 태그, 내용 검색" className="input w-full lg:w-64" />
-          <button className="btn-ghost">검색</button>
-        </form>
+          {Object.entries(SKILL_CATEGORIES).map(([key, label]) => {
+            const Icon = CATEGORY_ICONS[key as SkillCategory];
+            return (
+              <Link key={key} href={href({ category: key })} aria-current={category === key ? "page" : undefined} className={cn("chip shrink-0", category === key && "chip-active")}>
+                <Icon className="h-4 w-4" aria-hidden /> {label}
+              </Link>
+            );
+          })}
+        </nav>
+        <SearchForm action="/skills" q={q} placeholder="제목, 태그, 내용 검색" hidden={{ category, sort }} className="lg:w-72" />
       </div>
 
-      <div className="mt-4 flex gap-3 text-sm">
-        <Link href={href({ sort: "latest" })} className={sort === "latest" ? "font-semibold" : "text-zinc-500"}>최신순</Link>
-        <Link href={href({ sort: "popular" })} className={sort === "popular" ? "font-semibold" : "text-zinc-500"}>인기순</Link>
-        <span className="ml-auto font-mono text-xs text-zinc-400">{skills.length} results</span>
+      <div className="mt-5 flex items-center justify-between">
+        <SortTabs
+          current={sort}
+          items={[
+            { key: "latest", label: "최신순", href: href({ sort: "latest" }) },
+            { key: "popular", label: "인기순", href: href({ sort: "popular" }) },
+          ]}
+        />
+        <span className="font-mono text-xs text-tertiary">{skills.length}개</span>
       </div>
 
-      {skills.length === 0 ? (
-        <div className="mt-10 rounded-xl border border-dashed border-zinc-300 py-16 text-center text-sm text-zinc-500">
-          아직 스킬이 없습니다. 첫 번째 스킬을 공유해 보세요!
-        </div>
-      ) : (
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {skills.map((s) => (
-            <SkillCard key={s.id} skill={s} />
-          ))}
-        </div>
-      )}
+      <div className="mt-5">
+        {skills.length === 0 ? (
+          <EmptyState
+            icon={Sparkles}
+            title={q || category ? "조건에 맞는 스킬이 없어요" : "아직 공유된 스킬이 없어요"}
+            description={q || category ? "다른 검색어나 카테고리로 찾아보세요." : "내가 자주 쓰는 프롬프트 하나로 시작해 보세요."}
+            action={<Link href="/skills/new" className="btn-primary"><Plus className="h-4 w-4" aria-hidden /> 첫 스킬 공유하기</Link>}
+          />
+        ) : (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {skills.map((s) => (
+              <SkillCard key={s.id} skill={s} />
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

@@ -7,16 +7,19 @@ export default function ConfirmButton({
   message,
   className,
   children,
+  ariaLabel,
 }: {
   message: string;
   className?: string;
   children: React.ReactNode;
+  ariaLabel?: string;
 }) {
   const { pending } = useFormStatus();
   return (
     <button
       type="submit"
       disabled={pending}
+      aria-label={ariaLabel}
       className={className}
       onClick={(e) => {
         if (!confirm(message)) e.preventDefault();

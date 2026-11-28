@@ -8,6 +8,13 @@ export const runtime = "nodejs";
 
 type Ctx = { params: { id: string } };
 
+function asciiFallback(name: string) {
+  const dot = name.lastIndexOf(".");
+  const ext = dot > 0 ? name.slice(dot).replace(/[^\w.]/g, "") : "";
+  const base = (dot > 0 ? name.slice(0, dot) : name).replace(/[^\w.-]+/g, "_").replace(/^_+|_+$/g, "");
+  return `${base || "file"}${ext}`;
+}
+
 // 다운로드
 export async function GET(_req: Request, { params }: Ctx) {
   const session = await getSession();
@@ -25,7 +32,8 @@ export async function GET(_req: Request, { params }: Ctx) {
       headers: {
         "Content-Type": "application/octet-stream",
         "Content-Length": String(size),
-        "Content-Disposition": `attachment; filename*=UTF-8''${encodeURIComponent(item.name)}`,
+        // filename: 구형/인앱 브라우저용 ASCII 대체 이름, filename*: 원래 이름(UTF-8)
+        "Content-Disposition": `attachment; filename="${asciiFallback(item.name)}"; filename*=UTF-8''${encodeURIComponent(item.name)}`,
         "X-Content-Type-Options": "nosniff",
         "Cache-Control": "private, no-store",
       },

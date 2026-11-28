@@ -1,11 +1,18 @@
 import Link from "next/link";
+import { ArrowLeft, Compass } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="container-page py-24 text-center">
-      <p className="font-mono text-sm text-brand-600">404</p>
-      <h1 className="mt-2 text-2xl font-bold">페이지를 찾을 수 없습니다</h1>
-      <Link href="/" className="btn-ghost mt-6">홈으로</Link>
+    <div className="container-page flex flex-col items-center py-28 text-center">
+      <span className="grid h-14 w-14 place-items-center rounded-2xl bg-muted text-secondary">
+        <Compass className="h-7 w-7" aria-hidden />
+      </span>
+      <p className="mt-6 font-mono text-sm text-primary">404</p>
+      <h1 className="mt-2 text-2xl font-bold tracking-tight">페이지를 찾을 수 없어요</h1>
+      <p className="mt-2 text-secondary">주소가 바뀌었거나 삭제된 페이지일 수 있어요.</p>
+      <Link href="/" className="btn-ghost mt-8">
+        <ArrowLeft className="h-4 w-4" aria-hidden /> 홈으로
+      </Link>
     </div>
   );
 }

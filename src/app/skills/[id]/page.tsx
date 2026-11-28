@@ -5,10 +5,14 @@ import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
 import { SKILL_CATEGORIES, type SkillCategory } from "@/lib/validators";
 import { formatDate, parseTags } from "@/lib/utils";
+import { CalendarDays, ExternalLink, Eye, Pencil, Trash2 } from "lucide-react";
+import Avatar from "@/components/ui/Avatar";
+import BackLink from "@/components/detail/BackLink";
+import LikeButton from "@/components/detail/LikeButton";
+import CommentSection from "@/components/detail/CommentSection";
+import { CATEGORY_ICONS } from "@/components/skills/categoryIcons";
 import CopyButton from "@/components/CopyButton";
-import SubmitButton from "@/components/SubmitButton";
 import ConfirmButton from "@/components/ConfirmButton";
-import CommentForm from "@/components/skills/CommentForm";
 import { addComment, deleteComment, deleteSkill, toggleLike } from "../actions";
 
 type Params = { params: { id: string } };
@@ -35,74 +39,81 @@ export default async function SkillDetailPage({ params }: Params) {
   }));
   const canEdit = skill.author.id === user.id || user.role === "ADMIN";
 
+  const CatIcon = CATEGORY_ICONS[skill.category as SkillCategory];
+
   return (
-    <div className="container-page max-w-4xl py-10">
-      <Link href="/skills" className="text-sm text-zinc-500 hover:text-zinc-900">← 스킬 목록</Link>
+    <div className="container-page max-w-4xl py-8">
+      <BackLink href="/skills" label="스킬 목록" />
 
       <header className="mt-4">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="badge bg-brand-50 text-brand-700">{SKILL_CATEGORIES[skill.category as SkillCategory]}</span>
+          <span className="badge-primary">
+            {CatIcon && <CatIcon className="h-3 w-3" aria-hidden />}
+            {SKILL_CATEGORIES[skill.category as SkillCategory]}
+          </span>
           {parseTags(skill.tags).map((t) => (
-            <Link key={t} href={`/skills?q=${encodeURIComponent(t)}`} className="font-mono text-xs text-zinc-500 hover:text-brand-600">#{t}</Link>
+            <Link key={t} href={`/skills?q=${encodeURIComponent(t)}`} className="cursor-pointer font-mono text-xs text-tertiary transition-colors duration-200 hover:text-primary">
+              #{t}
+            </Link>
           ))}
         </div>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight">{skill.title}</h1>
-        <p className="mt-2 text-zinc-600">{skill.summary}</p>
-        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-zinc-500">
-          <span>by <b className="text-zinc-800">{skill.author.name}</b></span>
-          <span className="font-mono">{formatDate(skill.createdAt)}</span>
-          <span className="font-mono">👁 {skill.views}</span>
+        <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">{skill.title}</h1>
+        <p className="mt-2 text-lg text-secondary">{skill.summary}</p>
+        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-secondary">
+          <span className="flex items-center gap-2">
+            <Avatar name={skill.author.name} size="sm" /> <b className="text-foreground">{skill.author.name}</b>
+          </span>
+          <span className="flex items-center gap-1.5 font-mono text-xs"><CalendarDays className="h-4 w-4" aria-hidden /> {formatDate(skill.createdAt)}</span>
+          <span className="flex items-center gap-1.5 font-mono text-xs"><Eye className="h-4 w-4" aria-label="조회수" /> {skill.views}</span>
           {skill.sourceUrl && (
-            <a href={skill.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-brand-600 hover:underline">참고 링크 ↗</a>
+            <a href={skill.sourceUrl} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1">
+              참고 링크 <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+            </a>
           )}
         </div>
       </header>
 
-      <section className="mt-6 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950">
-        <div className="flex items-center justify-between border-b border-zinc-800 px-4 py-2">
-          <span className="font-mono text-xs text-zinc-500">prompt.md</span>
+      <section aria-label="프롬프트 본문" className="mt-8 overflow-hidden rounded-2xl border border-slate-800 bg-slate-950">
+        <div className="flex items-center justify-between border-b border-slate-800 py-2 pl-4 pr-2">
+          <span className="flex items-center gap-2 font-mono text-xs text-slate-400">
+            <span className="flex gap-1.5" aria-hidden>
+              <span className="h-2.5 w-2.5 rounded-full bg-slate-700" />
+              <span className="h-2.5 w-2.5 rounded-full bg-slate-700" />
+              <span className="h-2.5 w-2.5 rounded-full bg-slate-700" />
+            </span>
+            prompt.md
+          </span>
           <CopyButton text={skill.content} label="프롬프트 복사" />
         </div>
-        <pre className="max-h-[60vh] overflow-auto whitespace-pre-wrap break-words p-4 font-mono text-[13px] leading-relaxed text-zinc-100">
+        <pre className="max-h-[60vh] overflow-auto whitespace-pre-wrap break-words p-5 font-mono text-[13px] leading-relaxed text-slate-100">
           {skill.content}
         </pre>
       </section>
 
-      <div className="mt-4 flex flex-wrap items-center gap-2">
-        <form action={toggleLike.bind(null, skill.id)}>
-          <SubmitButton className={liked ? "btn border border-pink-200 bg-pink-50 text-pink-600" : "btn-ghost"} pendingText="…">
-            {liked ? "♥" : "♡"} 좋아요 {skill._count.likes}
-          </SubmitButton>
-        </form>
+      <div className="mt-5 flex flex-wrap items-center gap-2">
+        <LikeButton action={toggleLike.bind(null, skill.id)} liked={liked} count={skill._count.likes} />
         {canEdit && (
           <div className="ml-auto flex gap-2">
-            <Link href={`/skills/${skill.id}/edit`} className="btn-ghost">수정</Link>
+            <Link href={`/skills/${skill.id}/edit`} className="btn-ghost">
+              <Pencil className="h-4 w-4" aria-hidden /> 수정
+            </Link>
             <form action={deleteSkill.bind(null, skill.id)}>
-              <ConfirmButton message="이 스킬을 삭제할까요?" className="btn-danger">삭제</ConfirmButton>
+              <ConfirmButton message="이 스킬을 삭제할까요?" className="btn-danger">
+                <Trash2 className="h-4 w-4" aria-hidden /> 삭제
+              </ConfirmButton>
             </form>
           </div>
         )}
       </div>
 
-      <section className="mt-10">
-        <h2 className="font-semibold">댓글 {skill.comments.length}</h2>
-        <ul className="mt-4 space-y-3">
-          {skill.comments.map((c) => (
-            <li key={c.id} className="card p-4">
-              <div className="flex items-center justify-between text-xs text-zinc-500">
-                <span><b className="text-zinc-800">{c.author.name}</b> · {formatDate(c.createdAt)}</span>
-                {(c.author.id === user.id || user.role === "ADMIN") && (
-                  <form action={deleteComment.bind(null, c.id)}>
-                    <button className="hover:text-red-600">삭제</button>
-                  </form>
-                )}
-              </div>
-              <p className="mt-2 whitespace-pre-wrap text-sm">{c.body}</p>
-            </li>
-          ))}
-        </ul>
-        <CommentForm action={addComment.bind(null, skill.id)} />
-      </section>
+      <CommentSection
+        title="댓글"
+        comments={skill.comments}
+        me={user}
+        onAdd={addComment.bind(null, skill.id)}
+        onDelete={(id) => deleteComment.bind(null, id)}
+        placeholder="사용 후기나 개선 아이디어를 남겨주세요"
+      />
     </div>
   );
 }

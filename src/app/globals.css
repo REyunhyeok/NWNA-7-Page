@@ -1,54 +1,154 @@
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
-@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* ── Design tokens (design-system/MASTER.md §3) ── */
 @layer base {
+  :root {
+    --background: 248 250 252;
+    --surface: 255 255 255;
+    --muted: 241 245 249;
+    --foreground: 15 23 42;
+    --secondary: 71 85 105;
+    --tertiary: 100 116 139;
+    --border: 226 232 240;
+    --border-strong: 203 213 225;
+    --primary: 109 40 217;
+    --primary-hover: 91 33 182;
+    --primary-fg: 255 255 255;
+    --primary-soft: 245 243 255;
+    --primary-soft-fg: 91 33 182;
+    --success: 5 150 105;
+    --success-soft: 236 253 245;
+    --danger: 220 38 38;
+    --danger-soft: 254 242 242;
+    --like: 225 29 72;
+    --like-soft: 255 241 242;
+    color-scheme: light;
+  }
+  .dark {
+    --background: 2 6 23;
+    --surface: 15 23 42;
+    --muted: 30 41 59;
+    --foreground: 241 245 249;
+    --secondary: 203 213 225;
+    --tertiary: 148 163 184;
+    --border: 30 41 59;
+    --border-strong: 51 65 85;
+    --primary: 167 139 250;
+    --primary-hover: 196 181 253;
+    --primary-fg: 15 23 42;
+    --primary-soft: 46 16 101;
+    --primary-soft-fg: 221 214 254;
+    --success: 52 211 153;
+    --success-soft: 6 78 59;
+    --danger: 248 113 113;
+    --danger-soft: 69 10 10;
+    --like: 251 113 133;
+    --like-soft: 76 5 25;
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
   body {
-    @apply bg-zinc-50 text-zinc-900 antialiased;
+    @apply bg-background text-foreground antialiased;
   }
   ::selection {
-    @apply bg-brand-100 text-brand-700;
+    @apply bg-primary-soft text-primary-soft-fg;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
+/* ── Components (design-system/MASTER.md §6) ── */
 @layer components {
   .container-page {
     @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
   }
+
   .btn {
-    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 py-2 text-sm font-medium transition
-      focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2
-      disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex h-11 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl px-4 text-sm font-semibold
+      transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-sm {
+    @apply h-9 rounded-lg px-3 text-xs;
   }
   .btn-primary {
-    @apply btn bg-zinc-900 text-white hover:bg-zinc-700;
+    @apply btn bg-primary text-primary-fg hover:bg-primary-hover;
   }
-  .btn-brand {
-    @apply btn bg-brand-600 text-white hover:bg-brand-700;
+  .btn-dark {
+    @apply btn bg-foreground text-background hover:bg-foreground/85;
   }
   .btn-ghost {
-    @apply btn border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-100;
+    @apply btn border border-border bg-surface text-foreground hover:border-border-strong hover:bg-muted;
   }
   .btn-danger {
-    @apply btn border border-red-200 bg-white text-red-600 hover:bg-red-50;
+    @apply btn border border-danger/30 bg-surface text-danger hover:bg-danger-soft;
   }
+  .btn-icon {
+    @apply inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl text-secondary transition-colors duration-200 hover:bg-muted hover:text-foreground;
+  }
+
   .input {
-    @apply w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm placeholder:text-zinc-400
-      focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100;
+    @apply h-11 w-full rounded-xl border border-border bg-surface px-3.5 text-base text-foreground placeholder:text-tertiary
+      transition-colors duration-200 hover:border-border-strong focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 sm:text-sm;
+  }
+  textarea.input {
+    @apply h-auto py-2.5;
   }
   .label {
-    @apply mb-1.5 block text-sm font-medium text-zinc-700;
+    @apply mb-1.5 block text-sm font-medium text-foreground;
   }
-  .card {
-    @apply rounded-xl border border-zinc-200 bg-white p-5 shadow-sm;
-  }
-  .badge {
-    @apply inline-flex items-center rounded-md bg-zinc-100 px-2 py-0.5 font-mono text-xs text-zinc-600;
+  .hint {
+    @apply font-normal text-tertiary;
   }
   .field-error {
-    @apply mt-1 text-xs text-red-600;
+    @apply mt-1.5 text-xs font-medium text-danger;
+  }
+
+  .card {
+    @apply rounded-2xl border border-border bg-surface p-5;
+  }
+  .card-interactive {
+    @apply card cursor-pointer transition-colors duration-200 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-md bg-muted px-2 py-0.5 font-mono text-xs text-secondary;
+  }
+  .badge-primary {
+    @apply badge bg-primary-soft text-primary-soft-fg;
+  }
+
+  .chip {
+    @apply inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-border bg-surface px-3.5 text-sm text-secondary
+      transition-colors duration-200 hover:border-border-strong hover:text-foreground;
+  }
+  .chip-active {
+    @apply border-foreground bg-foreground text-background hover:border-foreground hover:text-background;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs font-medium uppercase tracking-widest text-primary;
+  }
+  .link {
+    @apply cursor-pointer font-medium text-primary underline-offset-4 hover:underline;
   }
 }

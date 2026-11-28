@@ -3,8 +3,12 @@ import Link from "next/link";
 import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
-import PageHeader from "@/components/PageHeader";
+import PageHeader from "@/components/ui/PageHeader";
 import SiteCard from "@/components/sites/SiteCard";
+import EmptyState from "@/components/ui/EmptyState";
+import SearchForm from "@/components/ui/SearchForm";
+import SortTabs from "@/components/ui/SortTabs";
+import { Globe, Plus } from "lucide-react";
 
 export const metadata: Metadata = { title: "동지 홈페이지" };
 
@@ -38,34 +42,45 @@ export default async function SitesPage({ searchParams }: { searchParams: Search
   return (
     <div className="container-page py-10">
       <PageHeader
+        icon={Globe}
         eyebrow="showcase / sites"
         title="동지 홈페이지"
         description="7기 동지들이 직접 만든 홈페이지를 소개하고 서로 피드백을 나눠요."
-        action={<Link href="/sites/new" className="btn-brand">+ 내 홈페이지 소개하기</Link>}
+        action={
+          <Link href="/sites/new" className="btn-primary w-full sm:w-auto">
+            <Plus className="h-4 w-4" aria-hidden /> 내 홈페이지 소개하기
+          </Link>
+        }
       />
 
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex gap-3 text-sm">
-          <Link href={href("latest")} className={sort === "latest" ? "font-semibold" : "text-zinc-500"}>최신순</Link>
-          <Link href={href("popular")} className={sort === "popular" ? "font-semibold" : "text-zinc-500"}>인기순</Link>
-          <span className="font-mono text-xs leading-5 text-zinc-400">{sites.length} sites</span>
+      <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-3">
+          <SortTabs
+            current={sort}
+            items={[
+              { key: "latest", label: "최신순", href: href("latest") },
+              { key: "popular", label: "인기순", href: href("popular") },
+            ]}
+          />
+          <span className="font-mono text-xs text-tertiary">{sites.length}개</span>
         </div>
-        <form className="flex gap-2" action="/sites">
-          <input type="hidden" name="sort" value={sort} />
-          <input name="q" defaultValue={q} placeholder="이름, 기술, 만든 사람 검색" className="input w-full sm:w-64" />
-          <button className="btn-ghost">검색</button>
-        </form>
+        <SearchForm action="/sites" q={q} placeholder="이름, 기술, 만든 사람 검색" hidden={{ sort }} className="sm:w-72" />
       </div>
 
-      {sites.length === 0 ? (
-        <div className="mt-10 rounded-xl border border-dashed border-zinc-300 py-16 text-center text-sm text-zinc-500">
-          아직 소개된 홈페이지가 없습니다. 첫 번째로 내 홈페이지를 소개해 보세요!
-        </div>
-      ) : (
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {sites.map((s) => <SiteCard key={s.id} site={s} />)}
-        </div>
-      )}
+      <div className="mt-6">
+        {sites.length === 0 ? (
+          <EmptyState
+            icon={Globe}
+            title={q ? "검색 결과가 없어요" : "아직 소개된 홈페이지가 없어요"}
+            description={q ? "다른 검색어로 찾아보세요." : "첫 번째로 내 홈페이지를 소개해 보세요."}
+            action={<Link href="/sites/new" className="btn-primary"><Plus className="h-4 w-4" aria-hidden /> 내 홈페이지 소개하기</Link>}
+          />
+        ) : (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {sites.map((s) => <SiteCard key={s.id} site={s} />)}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
