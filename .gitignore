@@ -12,3 +12,7 @@ next-env.d.ts
 prisma/*.db
 prisma/*.db-journal
 uploads/
+
+# 외부 스킬 설치본 (skills-lock.json 으로 복원: npx skills experimental_install)
+.claude/skills/
+.agents/

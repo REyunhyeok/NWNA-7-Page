@@ -90,6 +90,7 @@
 
 | 날짜 | 커밋 | 내용 |
 | --- | --- | --- |
+| 2026-11-28 | (이 커밋) | 외부 스킬 Taste Skill 설치 기록(`skills-lock.json`) 추가, 스킬 폴더는 Git 제외 |
 | 2026-11-28 | `5e2dbb2` | **디자인 v2** — 새말새몸짓 정체성, 네이비·흑백, 명조 제목, 한글 줄바꿈, 오류 안내 개선, OG 이미지 교체 |
 | 2026-11-28 | `0624a27` | **ui-ux-pro-max 기반 전면 재설계** — 디자인 시스템, 다크 모드, 회원 대시보드, 모바일 메뉴, SVG 아이콘, 접근성 |
 | 2026-11-14 | `d720b3e` | **공유 미리보기(OG) 이미지·텍스트**, 파비콘 추가 |
@@ -152,6 +153,15 @@ npm run dev               # http://localhost:3000
 - 관리자 로그인: `.env`의 `ADMIN_EMAIL` / `ADMIN_PASSWORD`
 - 동지 가입: `/signup`에서 `COHORT_INVITE_CODE` 입력 (대소문자 무시)
 - DB 들여다보기: `npm run db:studio`
+
+## 외부 스킬
+
+- **Taste Skill** (`design-taste-frontend`, [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill)) — 웹 디자인 품질 점검용 Claude Code 스킬
+- 용량이 커서(약 40MB) 스킬 폴더는 Git에서 제외하고, 버전은 `skills-lock.json`에 기록합니다. 새 환경에서는 아래 명령으로 복원합니다.
+
+```bash
+npx skills experimental_install
+```
 
 ## 디자인 시스템
 
