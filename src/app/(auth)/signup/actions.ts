@@ -25,12 +25,12 @@ export async function signupAction(_prev: SignupState, formData: FormData): Prom
   // ── 기본학교 7기 인증: 운영진이 공유한 초대 코드와 일치해야 가입 가능 ──
   const expected = process.env.COHORT_INVITE_CODE;
   if (!expected || inviteCode.toUpperCase() !== expected.toUpperCase()) {
-    return { errors: { inviteCode: "7기 인증 코드가 올바르지 않습니다. 운영진에게 문의하세요." } };
+    return { errors: { inviteCode: "인증 코드가 맞지 않아요. 대소문자와 하이픈(-)을 확인하거나 운영진에게 문의하세요." } };
   }
 
   const normalizedEmail = email.toLowerCase();
   const exists = await prisma.user.findUnique({ where: { email: normalizedEmail } });
-  if (exists) return { errors: { email: "이미 가입된 이메일입니다." } };
+  if (exists) return { errors: { email: "이미 가입된 이메일이에요. 로그인하거나 다른 이메일을 써 주세요." } };
 
   await prisma.user.create({
     data: {

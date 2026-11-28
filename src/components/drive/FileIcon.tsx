@@ -2,14 +2,14 @@ import { File, FileArchive, FileCode, FileImage, FileSpreadsheet, FileText, Pres
 
 type Kind = { icon: LucideIcon; tone: string; label: string };
 const kinds: Record<string, Kind> = {
-  doc: { icon: FileText, tone: "bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300", label: "문서" },
-  pdf: { icon: FileText, tone: "bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300", label: "PDF" },
-  sheet: { icon: FileSpreadsheet, tone: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300", label: "표" },
-  slide: { icon: Presentation, tone: "bg-orange-100 text-orange-700 dark:bg-orange-500/15 dark:text-orange-300", label: "발표" },
-  image: { icon: FileImage, tone: "bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300", label: "이미지" },
-  zip: { icon: FileArchive, tone: "bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300", label: "압축" },
-  code: { icon: FileCode, tone: "bg-slate-200 text-slate-700 dark:bg-slate-500/20 dark:text-slate-300", label: "코드" },
-  other: { icon: File, tone: "bg-muted text-secondary", label: "파일" },
+  doc: { icon: FileText, tone: "bg-muted text-primary border border-border", label: "문서" },
+  pdf: { icon: FileText, tone: "bg-muted text-primary border border-border", label: "PDF" },
+  sheet: { icon: FileSpreadsheet, tone: "bg-muted text-primary border border-border", label: "표" },
+  slide: { icon: Presentation, tone: "bg-muted text-primary border border-border", label: "발표" },
+  image: { icon: FileImage, tone: "bg-muted text-primary border border-border", label: "이미지" },
+  zip: { icon: FileArchive, tone: "bg-muted text-primary border border-border", label: "압축" },
+  code: { icon: FileCode, tone: "bg-muted text-primary border border-border", label: "코드" },
+  other: { icon: File, tone: "bg-muted text-primary border border-border", label: "파일" },
 };
 
 const byExt: Record<string, keyof typeof kinds> = {
@@ -24,7 +24,7 @@ export default function FileIcon({ name }: { name: string }) {
   const k = kinds[byExt[ext] ?? "other"];
   const Icon = k.icon;
   return (
-    <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${k.tone}`} title={k.label}>
+    <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-md ${k.tone}`} title={k.label}>
       <Icon className="h-5 w-5" aria-hidden />
     </span>
   );

@@ -49,14 +49,14 @@ export default async function DrivePage({ searchParams }: { searchParams: { fold
         href={f ? `/drive?folder=${encodeURIComponent(f)}` : "/drive"}
         aria-current={active ? "page" : undefined}
         className={cn(
-          "flex h-11 shrink-0 cursor-pointer items-center justify-between gap-3 whitespace-nowrap rounded-xl px-3 text-sm transition-colors duration-200",
+          "flex h-11 shrink-0 cursor-pointer items-center justify-between gap-3 whitespace-nowrap rounded-md px-3 text-sm transition-colors duration-200",
           active ? "bg-primary-soft font-semibold text-primary-soft-fg" : "text-secondary hover:bg-muted hover:text-foreground",
         )}
       >
         <span className="flex items-center gap-2.5">
           <Icon className="h-4 w-4" aria-hidden /> {label}
         </span>
-        <span className="font-mono text-xs opacity-70">{n}</span>
+        <span className="tabular-nums text-xs opacity-70">{n}</span>
       </Link>
     );
   };
@@ -76,9 +76,9 @@ export default async function DrivePage({ searchParams }: { searchParams: { fold
             {folderLink(undefined, "전체", all)}
             {DRIVE_FOLDERS.map((f) => folderLink(f, f, countOf(f)))}
           </nav>
-          <div className="hidden items-center gap-3 rounded-xl border border-border bg-surface p-3 text-xs text-secondary lg:flex">
+          <div className="hidden items-center gap-3 rounded-md border border-border bg-surface p-3 text-xs text-secondary lg:flex">
             <HardDrive className="h-4 w-4 text-tertiary" aria-hidden />
-            전체 용량 <b className="ml-auto font-mono text-foreground">{formatBytes(total._sum.size ?? 0)}</b>
+            전체 용량 <b className="ml-auto tabular-nums text-foreground">{formatBytes(total._sum.size ?? 0)}</b>
           </div>
         </aside>
 
@@ -93,7 +93,7 @@ export default async function DrivePage({ searchParams }: { searchParams: { fold
               description={q ? "다른 검색어로 찾아보세요." : "위 업로드 영역에 파일을 끌어다 놓아 첫 자료를 올려보세요."}
             />
           ) : (
-            <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface">
+            <ul className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-surface">
               {files.map((f) => (
                 <li key={f.id} className="flex items-center gap-3 px-4 py-3 transition-colors duration-200 hover:bg-muted/50">
                   <FileIcon name={f.name} />
@@ -103,8 +103,8 @@ export default async function DrivePage({ searchParams }: { searchParams: { fold
                     </a>
                     <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-tertiary">
                       <span className="badge px-1.5 py-0">{f.folder}</span>
-                      <span className="font-mono">{formatBytes(f.size)}</span>
-                      <span className="hidden font-mono sm:inline">· {formatDate(f.createdAt)}</span>
+                      <span className="tabular-nums">{formatBytes(f.size)}</span>
+                      <span className="hidden tabular-nums sm:inline">· {formatDate(f.createdAt)}</span>
                       <span className="hidden items-center gap-1 md:inline-flex">
                         · <Avatar name={f.uploader.name} size="sm" className="h-5 w-5 text-[10px]" /> {f.uploader.name}
                       </span>

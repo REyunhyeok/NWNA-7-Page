@@ -8,8 +8,8 @@ import { cn } from "@/lib/utils";
 export default function DesktopNav({ loggedIn }: { loggedIn: boolean }) {
   const pathname = usePathname();
   return (
-    <nav aria-label="주요 메뉴" className="ml-4 hidden items-center gap-0.5 md:flex">
-      {navFor(loggedIn).map(({ href, label, icon: Icon }) => {
+    <nav aria-label="주요 메뉴" className="ml-8 hidden h-16 items-stretch gap-1 md:flex">
+      {navFor(loggedIn).map(({ href, label }) => {
         const active = isActive(pathname, href);
         return (
           <Link
@@ -17,11 +17,10 @@ export default function DesktopNav({ loggedIn }: { loggedIn: boolean }) {
             href={href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-xl px-3 text-sm font-medium transition-colors duration-200",
-              active ? "bg-muted text-foreground" : "text-secondary hover:bg-muted/60 hover:text-foreground",
+              "relative inline-flex cursor-pointer items-center px-3 text-[15px] font-medium transition-colors duration-200",
+              active ? "text-foreground after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:bg-primary" : "text-secondary hover:text-foreground",
             )}
           >
-            <Icon className={cn("h-4 w-4", active ? "text-primary" : "")} aria-hidden />
             {label}
           </Link>
         );

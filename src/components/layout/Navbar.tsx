@@ -11,8 +11,8 @@ export default async function Navbar() {
   const loggedIn = !!session;
 
   return (
-    <div className="sticky top-0 z-nav px-3 pt-3 sm:px-4">
-      <header className="mx-auto flex h-14 max-w-6xl items-center gap-2 rounded-2xl border border-border bg-surface/85 pl-4 pr-2 shadow-sm backdrop-blur-md">
+    <header className="sticky top-0 z-nav border-b border-border bg-background/95 backdrop-blur">
+      <div className="container-page flex h-16 items-center gap-2">
         <Logo />
         <DesktopNav loggedIn={loggedIn} />
         <div className="ml-auto flex items-center gap-1">
@@ -21,17 +21,17 @@ export default async function Navbar() {
             <UserMenu name={session.user.name} role={session.user.role} />
           ) : (
             <>
-              <Link href="/login" className="btn hidden h-10 text-secondary hover:text-foreground sm:inline-flex">
+              <Link href="/login" className="btn hidden h-10 px-3 text-secondary hover:text-foreground sm:inline-flex">
                 로그인
               </Link>
-              <Link href="/signup" className="btn-primary h-10">
+              <Link href="/signup" className="btn-primary h-10 px-4">
                 가입하기
               </Link>
             </>
           )}
           <MobileNav loggedIn={loggedIn} />
         </div>
-      </header>
-    </div>
+      </div>
+    </header>
   );
 }

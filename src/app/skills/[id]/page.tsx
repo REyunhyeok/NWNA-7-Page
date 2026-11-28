@@ -57,7 +57,7 @@ export default async function SkillDetailPage({ params }: Params) {
             </Link>
           ))}
         </div>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">{skill.title}</h1>
+        <h1 className="mt-3 font-serif text-3xl font-bold tracking-tight sm:text-4xl">{skill.title}</h1>
         <p className="mt-2 text-lg text-secondary">{skill.summary}</p>
         <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-secondary">
           <span className="flex items-center gap-2">
@@ -73,19 +73,12 @@ export default async function SkillDetailPage({ params }: Params) {
         </div>
       </header>
 
-      <section aria-label="프롬프트 본문" className="mt-8 overflow-hidden rounded-2xl border border-slate-800 bg-slate-950">
-        <div className="flex items-center justify-between border-b border-slate-800 py-2 pl-4 pr-2">
-          <span className="flex items-center gap-2 font-mono text-xs text-slate-400">
-            <span className="flex gap-1.5" aria-hidden>
-              <span className="h-2.5 w-2.5 rounded-full bg-slate-700" />
-              <span className="h-2.5 w-2.5 rounded-full bg-slate-700" />
-              <span className="h-2.5 w-2.5 rounded-full bg-slate-700" />
-            </span>
-            prompt.md
-          </span>
+      <section aria-label="프롬프트 본문" className="mt-8 overflow-hidden rounded-lg border border-[#22304D] bg-[#0B1220]">
+        <div className="flex items-center justify-between border-b border-[#22304D] py-2 pl-4 pr-2">
+          <span className="text-xs font-medium text-[#B4BCCB]">프롬프트 본문</span>
           <CopyButton text={skill.content} label="프롬프트 복사" />
         </div>
-        <pre className="max-h-[60vh] overflow-auto whitespace-pre-wrap break-words p-5 font-mono text-[13px] leading-relaxed text-slate-100">
+        <pre className="max-h-[60vh] overflow-auto whitespace-pre-wrap break-words p-5 font-sans text-[15px] leading-relaxed text-[#E8ECF3]">
           {skill.content}
         </pre>
       </section>

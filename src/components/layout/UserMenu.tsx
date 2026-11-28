@@ -29,18 +29,18 @@ export default function UserMenu({ name, role }: { name: string; role: string })
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={`${name} 계정 메뉴`}
-        className="flex h-11 cursor-pointer items-center gap-2 rounded-xl px-1.5 transition-colors duration-200 hover:bg-muted sm:pr-2.5"
+        className="flex h-11 cursor-pointer items-center gap-2 rounded-md px-1.5 transition-colors duration-200 hover:bg-muted sm:pr-2.5"
       >
         <Avatar name={name} size="sm" />
         <span className="hidden max-w-[7rem] truncate text-sm font-medium sm:inline">{name}</span>
         <ChevronDown className="hidden h-4 w-4 text-tertiary sm:block" aria-hidden />
       </button>
       {open && (
-        <div role="menu" className="absolute right-0 z-dropdown mt-2 w-56 overflow-hidden rounded-2xl border border-border bg-surface p-1.5 shadow-xl">
+        <div role="menu" className="absolute right-0 z-dropdown mt-2 w-56 overflow-hidden rounded-lg border border-border bg-surface p-1.5 shadow-lg">
           <div className="px-3 py-2.5">
             <p className="truncate text-sm font-semibold">{name}</p>
             <p className="mt-0.5 flex items-center gap-1 text-xs text-tertiary">
-              {role === "ADMIN" && <ShieldCheck className="h-3.5 w-3.5 text-primary" aria-hidden />}
+              {role === "ADMIN" && <ShieldCheck className="h-3.5 w-3.5" aria-hidden />}
               {role === "ADMIN" ? "운영진" : "7기 동지"}
             </p>
           </div>

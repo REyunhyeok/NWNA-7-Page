@@ -12,8 +12,7 @@ export default async function LoginPage() {
 
   return (
     <>
-      <p className="eyebrow">welcome back</p>
-      <h1 className="mt-2 text-3xl font-bold tracking-tight">다시 만나서 반가워요</h1>
+      <h1 className="font-serif text-3xl font-bold tracking-tight">로그인</h1>
       <p className="mt-2 text-secondary">가입한 이메일과 비밀번호로 로그인하세요.</p>
       <div className="mt-8">
         <Suspense>

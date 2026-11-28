@@ -12,7 +12,7 @@ export type SkillCategory = keyof typeof SKILL_CATEGORIES;
 export const DRIVE_FOLDERS = ["일반", "강의자료", "과제", "프로젝트", "참고문서"] as const;
 
 /** http/https 주소만 허용 (javascript: 같은 스킴 차단) */
-const httpUrl = (msg = "http(s)로 시작하는 주소를 입력하세요.") =>
+const httpUrl = (msg = "http:// 또는 https://로 시작하는 주소를 입력하세요. 예: https://example.com") =>
   z
     .string()
     .trim()
@@ -21,25 +21,25 @@ const httpUrl = (msg = "http(s)로 시작하는 주소를 입력하세요.") =>
     .refine((v) => /^https?:\/\//i.test(v), msg);
 
 export const loginSchema = z.object({
-  email: z.string().email("올바른 이메일을 입력하세요."),
+  email: z.string().email("이메일 형식이 올바르지 않아요. 예: you@example.com"),
   password: z.string().min(1, "비밀번호를 입력하세요."),
 });
 
 export const signupSchema = z
   .object({
-    name: z.string().trim().min(2, "이름은 2자 이상이어야 합니다.").max(20),
-    email: z.string().trim().email("올바른 이메일을 입력하세요."),
+    name: z.string().trim().min(2, "이름은 2자 이상 입력하세요.").max(20, "이름은 20자 이하로 입력하세요."),
+    email: z.string().trim().email("이메일 형식이 올바르지 않아요. 예: you@example.com"),
     password: z
       .string()
-      .min(8, "비밀번호는 8자 이상이어야 합니다.")
-      .regex(/[A-Za-z]/, "영문을 포함해야 합니다.")
-      .regex(/[0-9]/, "숫자를 포함해야 합니다."),
+      .min(8, "비밀번호는 8자 이상이어야 해요. 영문과 숫자를 섞어 주세요.")
+      .regex(/[A-Za-z]/, "비밀번호에 영문을 1자 이상 넣어 주세요.")
+      .regex(/[0-9]/, "비밀번호에 숫자를 1자 이상 넣어 주세요."),
     passwordConfirm: z.string(),
-    inviteCode: z.string().trim().min(1, "7기 인증 코드를 입력하세요."),
+    inviteCode: z.string().trim().min(1, "운영진에게 받은 7기 인증 코드를 입력하세요."),
   })
   .refine((v) => v.password === v.passwordConfirm, {
     path: ["passwordConfirm"],
-    message: "비밀번호가 일치하지 않습니다.",
+    message: "위에 입력한 비밀번호와 같지 않아요. 다시 확인해 주세요.",
   });
 
 export const profileSchema = z.object({
@@ -55,19 +55,19 @@ export const profileSchema = z.object({
 });
 
 export const skillSchema = z.object({
-  title: z.string().trim().min(2, "제목은 2자 이상").max(80),
-  summary: z.string().trim().min(5, "한 줄 설명은 5자 이상").max(160),
+  title: z.string().trim().min(2, "제목을 2자 이상 입력하세요.").max(80, "제목은 80자 이하로 줄여 주세요."),
+  summary: z.string().trim().min(5, "한 줄 설명을 5자 이상 입력하세요.").max(160, "한 줄 설명은 160자 이하로 줄여 주세요."),
   category: z.enum(Object.keys(SKILL_CATEGORIES) as [SkillCategory, ...SkillCategory[]]),
   tags: z.string().trim().max(100).default(""),
-  content: z.string().trim().min(10, "본문은 10자 이상").max(20000),
+  content: z.string().trim().min(10, "프롬프트나 사용법을 10자 이상 적어 주세요.").max(20000),
   sourceUrl: httpUrl().optional().or(z.literal("")),
 });
 
 export const siteSchema = z.object({
-  title: z.string().trim().min(2, "이름은 2자 이상").max(60),
+  title: z.string().trim().min(2, "홈페이지 이름을 2자 이상 입력하세요.").max(60, "이름은 60자 이하로 줄여 주세요."),
   url: httpUrl(),
-  summary: z.string().trim().min(5, "한 줄 소개는 5자 이상").max(120),
-  description: z.string().trim().min(10, "소개는 10자 이상").max(5000),
+  summary: z.string().trim().min(5, "한 줄 소개를 5자 이상 입력하세요.").max(120, "한 줄 소개는 120자 이하로 줄여 주세요."),
+  description: z.string().trim().min(10, "자세한 소개를 10자 이상 적어 주세요.").max(5000),
   techStack: z.string().trim().max(120).default(""),
   repoUrl: httpUrl().optional().or(z.literal("")),
 });

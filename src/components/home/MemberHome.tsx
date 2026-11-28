@@ -17,9 +17,9 @@ function greeting() {
 
 function SectionHead({ title, href, icon: Icon }: { title: string; href: string; icon: typeof Sparkles }) {
   return (
-    <div className="flex items-center justify-between">
-      <h2 className="flex items-center gap-2 font-bold">
-        <Icon className="h-5 w-5 text-primary" aria-hidden /> {title}
+    <div className="flex items-center justify-between border-b border-border pb-2">
+      <h2 className="text-lg font-bold" data-icon={Icon.displayName}>
+        {title}
       </h2>
       <Link href={href} className="inline-flex h-9 cursor-pointer items-center gap-1 rounded-lg px-2 text-sm text-secondary transition-colors duration-200 hover:bg-muted hover:text-foreground">
         전체 보기 <ArrowRight className="h-4 w-4" aria-hidden />
@@ -47,10 +47,9 @@ export default async function MemberHome({ user }: { user: { id: string; name: s
   return (
     <div className="container-page py-10">
       {/* 인사 + 빠른 실행 */}
-      <section className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <section className="flex flex-col gap-6 border-b border-foreground pb-6 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="eyebrow">dashboard</p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
+          <h1 className="font-serif text-3xl font-bold tracking-tight sm:text-4xl">
             {greeting()}, {user.name}님
           </h1>
           <p className="mt-1.5 text-secondary">오늘 동지들은 무엇을 나눴을까요?</p>
@@ -71,7 +70,7 @@ export default async function MemberHome({ user }: { user: { id: string; name: s
       {needsProfile && (
         <Link
           href="/profile"
-          className="mt-6 flex cursor-pointer items-center justify-between gap-4 rounded-2xl border border-primary/30 bg-primary-soft px-5 py-4 text-sm text-primary-soft-fg transition-colors duration-200 hover:border-primary/60"
+          className="mt-6 flex cursor-pointer items-center justify-between gap-4 rounded-lg border border-primary bg-primary-soft px-5 py-4 text-sm text-primary-soft-fg transition-colors duration-200 hover:bg-muted"
         >
           <span>
             <b>프로필을 채워주세요.</b> 한 줄 소개와 GitHub를 적으면 동지들이 나를 더 쉽게 찾을 수 있어요.
@@ -91,7 +90,7 @@ export default async function MemberHome({ user }: { user: { id: string; name: s
           <Link key={k} href={href} className="card-interactive flex items-center justify-between p-4">
             <div>
               <dt className="text-xs text-secondary">{k}</dt>
-              <dd className="mt-1 font-mono text-2xl font-semibold">{v}</dd>
+              <dd className="mt-1 tabular-nums text-2xl font-semibold">{v}</dd>
             </div>
             <Icon className="h-5 w-5 text-tertiary" aria-hidden />
           </Link>
@@ -103,9 +102,9 @@ export default async function MemberHome({ user }: { user: { id: string; name: s
         <section>
           <SectionHead title="최근 AI 스킬" href="/skills" icon={Sparkles} />
           {skills.length === 0 ? (
-            <p className="mt-4 rounded-2xl border border-dashed border-border-strong p-6 text-sm text-secondary">아직 스킬이 없어요. 첫 스킬을 공유해 보세요!</p>
+            <p className="mt-4 rounded-lg border border-dashed border-border-strong p-6 text-sm text-secondary">아직 스킬이 없어요. 첫 스킬을 공유해 보세요!</p>
           ) : (
-            <ul className="mt-4 divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface">
+            <ul className="mt-4 divide-y divide-border overflow-hidden rounded-lg border border-border bg-surface">
               {skills.map((s) => (
                 <li key={s.id}>
                   <Link href={`/skills/${s.id}`} className="flex cursor-pointer items-center gap-4 px-4 py-3.5 transition-colors duration-200 hover:bg-muted/60">
@@ -116,7 +115,7 @@ export default async function MemberHome({ user }: { user: { id: string; name: s
                       </div>
                       <p className="mt-1 truncate text-sm text-secondary">{s.summary}</p>
                     </div>
-                    <div className="hidden shrink-0 items-center gap-3 font-mono text-xs text-tertiary sm:flex">
+                    <div className="hidden shrink-0 items-center gap-3 tabular-nums text-xs text-tertiary sm:flex">
                       <span className="flex items-center gap-1"><Heart className="h-3.5 w-3.5" aria-label="좋아요" /> {s._count.likes}</span>
                       <span className="flex items-center gap-1"><MessageCircle className="h-3.5 w-3.5" aria-label="댓글" /> {s._count.comments}</span>
                     </div>
@@ -132,7 +131,7 @@ export default async function MemberHome({ user }: { user: { id: string; name: s
           <SectionHead title="새로 합류한 동지" href="/members" icon={Users} />
           <ul className="mt-4 grid gap-2">
             {newMembers.map((m) => (
-              <li key={m.id} className="flex items-center gap-3 rounded-xl border border-border bg-surface px-3 py-2.5">
+              <li key={m.id} className="flex items-center gap-3 rounded-md border border-border bg-surface px-3 py-2.5">
                 <Avatar name={m.name} />
                 <div className="min-w-0">
                   <p className="truncate text-sm font-medium">
@@ -149,15 +148,15 @@ export default async function MemberHome({ user }: { user: { id: string; name: s
         <section>
           <SectionHead title="최근 소개된 홈페이지" href="/sites" icon={Globe} />
           {sites.length === 0 ? (
-            <p className="mt-4 rounded-2xl border border-dashed border-border-strong p-6 text-sm text-secondary">첫 번째로 내 홈페이지를 소개해 보세요!</p>
+            <p className="mt-4 rounded-lg border border-dashed border-border-strong p-6 text-sm text-secondary">첫 번째로 내 홈페이지를 소개해 보세요!</p>
           ) : (
             <div className="mt-4 grid gap-3 sm:grid-cols-3 lg:grid-cols-3">
               {sites.map((s) => (
-                <Link key={s.id} href={`/sites/${s.id}`} className="group cursor-pointer overflow-hidden rounded-2xl border border-border bg-surface transition-colors duration-200 hover:border-primary/40">
+                <Link key={s.id} href={`/sites/${s.id}`} className="group cursor-pointer overflow-hidden rounded-lg border border-border bg-surface transition-colors duration-200 hover:border-foreground">
                   <SiteThumb title={s.title} className="h-20" />
                   <div className="p-3">
                     <p className="truncate text-sm font-semibold group-hover:text-primary">{s.title}</p>
-                    <p className="truncate font-mono text-xs text-tertiary">{hostOf(s.url)}</p>
+                    <p className="truncate tabular-nums text-xs text-tertiary">{hostOf(s.url)}</p>
                   </div>
                 </Link>
               ))}
@@ -169,16 +168,16 @@ export default async function MemberHome({ user }: { user: { id: string; name: s
         <section>
           <SectionHead title="최근 올라온 자료" href="/drive" icon={FolderOpen} />
           {files.length === 0 ? (
-            <p className="mt-4 rounded-2xl border border-dashed border-border-strong p-6 text-sm text-secondary">아직 올라온 자료가 없어요.</p>
+            <p className="mt-4 rounded-lg border border-dashed border-border-strong p-6 text-sm text-secondary">아직 올라온 자료가 없어요.</p>
           ) : (
             <ul className="mt-4 grid gap-2">
               {files.map((f) => (
                 <li key={f.id}>
-                  <a href={`/api/files/${f.id}`} className="flex cursor-pointer items-center gap-3 rounded-xl border border-border bg-surface px-3 py-2.5 transition-colors duration-200 hover:border-primary/40">
+                  <a href={`/api/files/${f.id}`} className="flex cursor-pointer items-center gap-3 rounded-md border border-border bg-surface px-3 py-2.5 transition-colors duration-200 hover:border-foreground">
                     <FileIcon name={f.name} />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-medium">{f.name}</p>
-                      <p className="truncate font-mono text-xs text-tertiary">
+                      <p className="truncate tabular-nums text-xs text-tertiary">
                         {f.folder} · {formatBytes(f.size)} · {formatDate(f.createdAt)}
                       </p>
                     </div>

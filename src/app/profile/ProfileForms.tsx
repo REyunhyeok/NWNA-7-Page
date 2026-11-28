@@ -47,7 +47,7 @@ export default function ProfileForms({
         </div>
         <div>
           <label htmlFor="github" className="label">GitHub 아이디</label>
-          <input id="github" name="github" defaultValue={user.github ?? ""} className="input font-mono" placeholder="octocat" />
+          <input id="github" name="github" defaultValue={user.github ?? ""} className="input tabular-nums" placeholder="octocat" />
         </div>
         <div>
           <label htmlFor="bio" className="label">한 줄 소개 <span className="hint">(200자)</span></label>

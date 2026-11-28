@@ -11,7 +11,7 @@ export default function LikeButton({ action, liked, count }: { action: () => Pro
         className={cn("btn border", liked ? "border-like/30 bg-like-soft text-like" : "border-border bg-surface text-foreground hover:border-like/40 hover:text-like")}
       >
         <Heart className={cn("h-4 w-4", liked && "fill-current")} aria-hidden />
-        좋아요 <span className="font-mono">{count}</span>
+        좋아요 <span className="tabular-nums">{count}</span>
       </SubmitButton>
     </form>
   );

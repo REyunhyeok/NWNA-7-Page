@@ -45,11 +45,11 @@ export default async function SiteDetailPage({ params }: Params) {
     <div className="container-page max-w-4xl py-8">
       <BackLink href="/sites" label="홈페이지 목록" />
 
-      <article className="mt-4 overflow-hidden rounded-2xl border border-border bg-surface">
+      <article className="mt-4 overflow-hidden rounded-lg border border-border bg-surface">
         <SiteThumb title={site.title} className="h-40 sm:h-52" />
         <div className="p-6 sm:p-8">
-          <p className="font-mono text-xs text-tertiary">{hostOf(site.url)}</p>
-          <h1 className="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">{site.title}</h1>
+          <p className="tabular-nums text-xs text-tertiary">{hostOf(site.url)}</p>
+          <h1 className="mt-1 font-serif text-3xl font-bold tracking-tight sm:text-4xl">{site.title}</h1>
           <p className="mt-2 text-lg text-secondary">{site.summary}</p>
 
           {parseTags(site.techStack).length > 0 && (
@@ -77,13 +77,13 @@ export default async function SiteDetailPage({ params }: Params) {
             <span className="flex items-center gap-2">
               <Avatar name={site.author.name} size="sm" /> <b className="text-foreground">{site.author.name}</b>
               {site.author.github && (
-                <a href={`https://github.com/${site.author.github}`} target="_blank" rel="noopener noreferrer" className="cursor-pointer font-mono text-xs text-tertiary hover:text-primary">
+                <a href={`https://github.com/${site.author.github}`} target="_blank" rel="noopener noreferrer" className="cursor-pointer tabular-nums text-xs text-tertiary hover:text-primary">
                   @{site.author.github}
                 </a>
               )}
             </span>
-            <span className="flex items-center gap-1.5 font-mono text-xs"><CalendarDays className="h-4 w-4" aria-hidden /> {formatDate(site.createdAt)}</span>
-            <span className="flex items-center gap-1.5 font-mono text-xs"><Eye className="h-4 w-4" aria-label="조회수" /> {site.views}</span>
+            <span className="flex items-center gap-1.5 tabular-nums text-xs"><CalendarDays className="h-4 w-4" aria-hidden /> {formatDate(site.createdAt)}</span>
+            <span className="flex items-center gap-1.5 tabular-nums text-xs"><Eye className="h-4 w-4" aria-label="조회수" /> {site.views}</span>
           </div>
         </div>
       </article>

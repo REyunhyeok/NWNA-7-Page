@@ -55,7 +55,7 @@ export default async function MembersPage({ searchParams }: { searchParams: { q?
                     {m.id === me.id && <span className="badge">나</span>}
                   </p>
                   {m.github && (
-                    <a href={`https://github.com/${m.github}`} target="_blank" rel="noopener noreferrer" className="inline-flex cursor-pointer items-center gap-1 font-mono text-xs text-tertiary transition-colors duration-200 hover:text-primary">
+                    <a href={`https://github.com/${m.github}`} target="_blank" rel="noopener noreferrer" className="inline-flex cursor-pointer items-center gap-1 tabular-nums text-xs text-tertiary transition-colors duration-200 hover:text-primary">
                       <Github className="h-3.5 w-3.5" aria-hidden /> {m.github}
                     </a>
                   )}
@@ -69,14 +69,14 @@ export default async function MembersPage({ searchParams }: { searchParams: { q?
                   { k: "자료", v: m._count.files, icon: FolderOpen },
                 ].map(({ k, v, icon: Icon }) => (
                   <div key={k}>
-                    <dd className="font-mono text-lg font-semibold">{v}</dd>
+                    <dd className="tabular-nums text-lg font-semibold">{v}</dd>
                     <dt className="flex items-center justify-center gap-1 text-xs text-tertiary">
                       <Icon className="h-3 w-3" aria-hidden /> {k}
                     </dt>
                   </div>
                 ))}
               </dl>
-              <p className="mt-3 text-center font-mono text-xs text-tertiary">{formatDate(m.createdAt)} 합류</p>
+              <p className="mt-3 text-center tabular-nums text-xs text-tertiary">{formatDate(m.createdAt)} 합류</p>
 
               {isAdmin && m.id !== me.id && (
                 <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-dashed border-border pt-4">

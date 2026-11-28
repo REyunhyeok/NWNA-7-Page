@@ -23,17 +23,17 @@ export default function CommentSection({
   return (
     <section className="mt-12" aria-labelledby="comments">
       <h2 id="comments" className="flex items-center gap-2 text-lg font-bold">
-        <MessageCircle className="h-5 w-5 text-primary" aria-hidden /> {title} <span className="font-mono text-sm text-tertiary">{comments.length}</span>
+        <MessageCircle className="h-5 w-5 text-primary" aria-hidden /> {title} <span className="tabular-nums text-sm text-tertiary">{comments.length}</span>
       </h2>
       {comments.length === 0 && <p className="mt-4 text-sm text-tertiary">아직 남겨진 글이 없어요. 첫 번째로 남겨보세요.</p>}
       <ul className="mt-4 space-y-3">
         {comments.map((c) => (
-          <li key={c.id} className="flex gap-3 rounded-2xl border border-border bg-surface p-4">
+          <li key={c.id} className="flex gap-3 rounded-lg border border-border bg-surface p-4">
             <Avatar name={c.author.name} />
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-2">
                 <p className="text-sm">
-                  <b>{c.author.name}</b> <span className="font-mono text-xs text-tertiary">{formatDate(c.createdAt)}</span>
+                  <b>{c.author.name}</b> <span className="tabular-nums text-xs text-tertiary">{formatDate(c.createdAt)}</span>
                 </p>
                 {(c.author.id === me.id || me.role === "ADMIN") && (
                   <form action={onDelete(c.id)}>

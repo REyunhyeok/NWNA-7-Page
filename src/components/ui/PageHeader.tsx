@@ -1,8 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 
+/** 페이지 제목 영역. icon/eyebrow 는 하위 호환용으로 받기만 하고 표시하지 않는다 (꾸밈 최소화) */
 export default function PageHeader({
-  icon: Icon,
-  eyebrow,
   title,
   description,
   action,
@@ -14,18 +13,10 @@ export default function PageHeader({
   action?: React.ReactNode;
 }) {
   return (
-    <header className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-      <div className="flex items-start gap-4">
-        {Icon && (
-          <span className="hidden h-12 w-12 shrink-0 place-items-center rounded-2xl bg-primary-soft text-primary sm:grid">
-            <Icon className="h-6 w-6" aria-hidden />
-          </span>
-        )}
-        <div>
-          {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-          <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">{title}</h1>
-          {description && <p className="mt-1.5 text-sm text-secondary sm:text-base">{description}</p>}
-        </div>
+    <header className="flex flex-col gap-5 border-b border-foreground pb-6 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h1 className="font-serif text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
+        {description && <p className="mt-2 text-secondary sm:text-[17px]">{description}</p>}
       </div>
       {action && <div className="shrink-0">{action}</div>}
     </header>

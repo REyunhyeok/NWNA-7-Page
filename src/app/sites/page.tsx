@@ -62,7 +62,7 @@ export default async function SitesPage({ searchParams }: { searchParams: Search
               { key: "popular", label: "인기순", href: href("popular") },
             ]}
           />
-          <span className="font-mono text-xs text-tertiary">{sites.length}개</span>
+          <span className="tabular-nums text-xs text-tertiary">{sites.length}개</span>
         </div>
         <SearchForm action="/sites" q={q} placeholder="이름, 기술, 만든 사람 검색" hidden={{ sort }} className="sm:w-72" />
       </div>

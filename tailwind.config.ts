@@ -23,13 +23,15 @@ const config: Config = {
           soft: token("primary-soft"),
           "soft-fg": token("primary-soft-fg"),
         },
+        accent: { DEFAULT: token("accent"), soft: token("accent-soft") },
         success: { DEFAULT: token("success"), soft: token("success-soft") },
         danger: { DEFAULT: token("danger"), soft: token("danger-soft") },
         like: { DEFAULT: token("like"), soft: token("like-soft") },
       },
       fontFamily: {
-        sans: ["Pretendard", "ui-sans-serif", "system-ui", "sans-serif"],
-        mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
+        sans: ["Pretendard Variable", "Pretendard", "ui-sans-serif", "system-ui", "sans-serif"],
+        serif: ["var(--font-serif)", "Noto Serif KR", "serif"],
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       zIndex: { dropdown: "10", nav: "30", overlay: "40", sheet: "50" },
       keyframes: {

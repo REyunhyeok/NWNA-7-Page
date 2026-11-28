@@ -115,17 +115,17 @@ export default function UploadPanel({
           if (f) setFile(f);
         }}
         className={cn(
-          "flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 border-dashed px-4 py-7 text-center text-sm transition-colors duration-200",
-          dragging ? "border-primary bg-primary-soft" : "border-border hover:border-primary/50 hover:bg-muted/50",
+          "flex cursor-pointer flex-col items-center gap-2 rounded-md border-2 border-dashed px-4 py-7 text-center text-sm transition-colors duration-200",
+          dragging ? "border-primary bg-primary-soft" : "border-border hover:border-foreground hover:bg-muted/50",
         )}
       >
         <input ref={inputRef} type="file" className="hidden" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
-        <span className={cn("grid h-10 w-10 place-items-center rounded-xl", file ? "bg-success-soft text-success" : "bg-muted text-secondary")}>
+        <span className={cn("grid h-10 w-10 place-items-center rounded-md", file ? "bg-success-soft text-success" : "bg-muted text-secondary")}>
           {file ? <FileCheck2 className="h-5 w-5" aria-hidden /> : <UploadCloud className="h-5 w-5" aria-hidden />}
         </span>
         {file ? (
           <p className="max-w-full truncate">
-            <b>{file.name}</b> <span className="font-mono text-xs text-tertiary">({formatBytes(file.size)})</span>
+            <b>{file.name}</b> <span className="tabular-nums text-xs text-tertiary">({formatBytes(file.size)})</span>
           </p>
         ) : (
           <p className="text-secondary">

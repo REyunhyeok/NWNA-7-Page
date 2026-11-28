@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 export default function SortTabs({ items, current }: { items: { key: string; label: string; href: string }[]; current: string }) {
   return (
-    <div role="tablist" aria-label="정렬" className="inline-flex rounded-xl border border-border bg-surface p-1">
+    <div role="tablist" aria-label="정렬" className="inline-flex rounded-md border border-border bg-surface p-1">
       {items.map((i) => (
         <Link
           key={i.key}

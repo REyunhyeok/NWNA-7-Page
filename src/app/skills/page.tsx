@@ -90,7 +90,7 @@ export default async function SkillsPage({ searchParams }: { searchParams: Searc
             { key: "popular", label: "인기순", href: href({ sort: "popular" }) },
           ]}
         />
-        <span className="font-mono text-xs text-tertiary">{skills.length}개</span>
+        <span className="tabular-nums text-xs text-tertiary">{skills.length}개</span>
       </div>
 
       <div className="mt-5">
