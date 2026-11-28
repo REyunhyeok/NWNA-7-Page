@@ -14,21 +14,21 @@ import Closing from "@/components/home/Closing";
 
 export const metadata: Metadata = {
   title: "소개",
-  description: "새말새몸짓 기본학교 7기 동지만 가입하는 회원제 사이트의 구성과 이용 규칙을 소개합니다.",
+  description: "운영진 승인을 받은 새말새몸짓 기본학교 동지만 쓰는 사이트의 구성과 이용 규칙을 소개합니다.",
 };
 export const dynamic = "force-dynamic";
 
 const H2 = "font-display text-[44px] sm:text-[64px] lg:text-[80px]";
 
 const rules = [
-  ["가입은 7기 인증 코드로만", "운영진이 7기 단톡방에서 알려 주는 인증 코드가 있어야 회원가입이 됩니다."],
+  ["가입은 운영진 승인으로", "이메일 인증 후 가입을 신청하면, 운영진이 이름과 기수를 확인하고 승인합니다."],
   ["글과 파일은 동지에게만", "AI 스킬, 홈페이지 소개, 자료실 파일은 로그인한 동지에게만 보입니다."],
   ["고치고 지우는 사람", "글, 댓글, 파일은 올린 본인과 운영진만 고치거나 지울 수 있습니다."],
   ["링크는 http 주소만", "홈페이지와 참고 링크는 http:// 또는 https://로 시작하는 주소만 올라갑니다."],
 ];
 
 export default async function AboutPage() {
-  const [members, skills, sites, files] = await Promise.all([prisma.user.count(), prisma.skill.count(), prisma.site.count(), prisma.fileItem.count()]);
+  const [members, skills, sites, files] = await Promise.all([prisma.user.count({ where: { status: "ACTIVE" } }), prisma.skill.count(), prisma.site.count(), prisma.fileItem.count()]);
   const menu = [
     ["AI 스킬", `${skills}개`],
     ["홈페이지", `${sites}곳`],
@@ -47,15 +47,15 @@ export default async function AboutPage() {
             </p>
             <h1 id="about-h" className="mt-3 font-display text-[52px] leading-[0.98] sm:text-[88px] lg:text-[120px]">
               <span className="enter-line">
-                <span>7기 동지만 쓰는</span>
+                <span>기본학교 동지만</span>
               </span>
               <span className="enter-line">
-                <span>회원제 사이트</span>
+                <span>쓰는 사이트</span>
               </span>
             </h1>
             <div className="mt-6 flex flex-col gap-6 lg:mt-8 lg:flex-row lg:items-end lg:justify-between">
               <p data-enter-up className="hero__lead max-w-[46ch] text-lg leading-relaxed text-secondary" style={{ ["--i" as string]: 1 }}>
-                AI 스킬, 동지 홈페이지, 자료실, 동지 목록 네 공간으로 나뉩니다. 모든 글은 7기 인증 코드로 가입해 로그인한 동지에게만 보입니다.
+                AI 스킬, 동지 홈페이지, 자료실, 동지 목록 네 공간으로 나뉩니다. 모든 글은 운영진이 승인한 기본학교 동지에게만 보입니다.
               </p>
               <div data-enter-up className="flex shrink-0 gap-3" style={{ ["--i" as string]: 2 }}>
                 <Link href="/signup" className="btn-primary h-12 flex-1 px-7 sm:flex-none">

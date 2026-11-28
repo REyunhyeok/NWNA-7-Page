@@ -18,11 +18,11 @@ export default async function MembersPage({ searchParams }: { searchParams: { q?
   const q = searchParams.q?.trim() ?? "";
   const members = await prisma.user.findMany({
     where: q
-      ? { OR: [{ name: { contains: q, mode: "insensitive" } }, { bio: { contains: q, mode: "insensitive" } }, { github: { contains: q, mode: "insensitive" } }] }
-      : {},
+      ? { status: "ACTIVE", OR: [{ name: { contains: q, mode: "insensitive" } }, { bio: { contains: q, mode: "insensitive" } }, { github: { contains: q, mode: "insensitive" } }] }
+      : { status: "ACTIVE" },
     orderBy: [{ role: "asc" }, { createdAt: "asc" }],
     select: {
-      id: true, name: true, email: true, role: true, bio: true, github: true, createdAt: true,
+      id: true, name: true, email: true, role: true, bio: true, github: true, cohort: true, createdAt: true,
       _count: { select: { skills: true, sites: true, files: true } },
     },
   });
@@ -46,14 +46,12 @@ export default async function MembersPage({ searchParams }: { searchParams: { q?
                 <div className="min-w-0">
                   <p className="flex flex-wrap items-center gap-1.5 font-semibold">
                     {m.name}
-                    {m.role === "ADMIN" && (
-                      <span className="badge-primary">  운영진
-                      </span>
-                    )}
+                    {m.cohort && <span className="badge">{m.cohort}기</span>}
+                    {m.role === "ADMIN" && <span className="badge-primary">운영진</span>}
                     {m.id === me.id && <span className="badge">나</span>}
                   </p>
                   {m.github && (
-                    <a href={`https://github.com/${m.github}`} target="_blank" rel="noopener noreferrer" className="inline-flex cursor-pointer items-center gap-1 tabular-nums text-xs text-tertiary transition-colors duration-200 hover:text-primary"> {m.github}
+                    <a href={`https://github.com/${m.github}`} target="_blank" rel="noopener noreferrer" className="inline-flex cursor-pointer items-center gap-1 tabular-nums text-xs text-tertiary transition-colors duration-200 hover:text-primary">github.com/{m.github}
                     </a>
                   )}
                 </div>

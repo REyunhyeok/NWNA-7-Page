@@ -28,7 +28,7 @@ function SectionHead({ title, href }: { title: string; href: string }) {
 
 export default async function MemberHome({ user }: { user: { id: string; name: string } }) {
   const [counts, skills, sites, files, newMembers, mine] = await Promise.all([
-    Promise.all([prisma.user.count(), prisma.skill.count(), prisma.site.count(), prisma.fileItem.count()]),
+    Promise.all([prisma.user.count({ where: { status: "ACTIVE" } }), prisma.skill.count(), prisma.site.count(), prisma.fileItem.count()]),
     prisma.skill.findMany({
       take: 5,
       orderBy: { createdAt: "desc" },
@@ -36,7 +36,7 @@ export default async function MemberHome({ user }: { user: { id: string; name: s
     }),
     prisma.site.findMany({ take: 3, orderBy: { createdAt: "desc" }, include: { author: { select: { name: true } } } }),
     prisma.fileItem.findMany({ take: 5, orderBy: { createdAt: "desc" }, include: { uploader: { select: { name: true } } } }),
-    prisma.user.findMany({ take: 8, orderBy: { createdAt: "desc" }, select: { id: true, name: true, bio: true } }),
+    prisma.user.findMany({ where: { status: "ACTIVE" }, take: 8, orderBy: { createdAt: "desc" }, select: { id: true, name: true, bio: true } }),
     prisma.user.findUnique({ where: { id: user.id }, select: { bio: true, _count: { select: { skills: true, sites: true } } } }),
   ]);
   const [members, skillCount, siteCount, fileCount] = counts;

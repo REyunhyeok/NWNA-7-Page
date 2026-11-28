@@ -16,12 +16,12 @@ export default function Closing() {
     <section data-closing id="closing" aria-label="가입 안내와 사이트 메뉴" className="closing on-dark screen flex flex-col bg-[#0A0A0A] text-white">
       <div className="wrap container-page flex flex-1 flex-col">
         <h2 className="font-display text-[56px] sm:text-[96px] lg:text-[136px]">
-          7기 동지라면,
+          기본학교 동지라면,
           <br />
           지금 가입
         </h2>
         <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-[44ch] text-lg text-white/70">인증 코드 하나로 가입하고, 바로 스킬과 자료를 올릴 수 있습니다.</p>
+          <p className="max-w-[44ch] text-lg text-white/70">가입을 신청하면 운영진이 확인하고 승인합니다. 승인되면 바로 스킬과 자료를 올릴 수 있습니다.</p>
           <Link href="/signup" className="btn btn-xl h-16 shrink-0 bg-white px-10 text-lg text-[#111] hover:bg-white/85">
             {MAIN_ACTION}
           </Link>

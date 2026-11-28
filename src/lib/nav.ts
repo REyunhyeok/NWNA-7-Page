@@ -16,7 +16,7 @@ export function navFor(loggedIn: boolean) {
   return NAV_ITEMS.filter((i) => (loggedIn ? i.auth : !i.auth));
 }
 
-export const MAIN_ACTION = "인증 코드로 가입하기";
+export const MAIN_ACTION = "가입 신청하기";
 
 export function isActive(pathname: string, href: string) {
   if (href.includes("#")) return false;

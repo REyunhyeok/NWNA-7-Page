@@ -7,18 +7,27 @@ async function main() {
   const email = process.env.ADMIN_EMAIL ?? "admin@gibon7.kr";
   const password = process.env.ADMIN_PASSWORD ?? "change-me-admin";
   const name = process.env.ADMIN_NAME ?? "운영진";
+  const username = (process.env.ADMIN_USERNAME ?? "admin").toLowerCase();
 
   const admin = await prisma.user.upsert({
     where: { email },
-    update: { role: "ADMIN" },
+    update: { role: "ADMIN", status: "ACTIVE" },
     create: {
       email,
       name,
+      username,
+      cohort: 7,
+      status: "ACTIVE",
       role: "ADMIN",
       passwordHash: await bcrypt.hash(password, 12),
       bio: "기본학교 7기 운영진입니다.",
     },
   });
+
+  // 아이디가 없던 기존 관리자 계정에 아이디를 붙인다 (다른 사람이 쓰고 있지 않을 때만)
+  if (!admin.username && !(await prisma.user.findFirst({ where: { username } }))) {
+    await prisma.user.update({ where: { id: admin.id }, data: { username } });
+  }
 
   const count = await prisma.skill.count();
   if (count === 0) {

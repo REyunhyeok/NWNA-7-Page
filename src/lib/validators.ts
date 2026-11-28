@@ -21,21 +21,39 @@ const httpUrl = (msg = "http:// 또는 https://로 시작하는 주소를 입력
     .refine((v) => /^https?:\/\//i.test(v), msg);
 
 export const loginSchema = z.object({
-  email: z.string().email("이메일 형식이 올바르지 않아요. 예: you@example.com"),
+  login: z.string().trim().min(1, "아이디나 이메일을 입력하세요."),
   password: z.string().min(1, "비밀번호를 입력하세요."),
 });
 
+export const emailSchema = z.object({
+  email: z.string().trim().toLowerCase().email("이메일 형식이 올바르지 않아요. 예: you@example.com"),
+});
+
+/** 기본학교 기수 선택지 (새 기수가 생기면 숫자만 늘리면 된다) */
+export const COHORTS = [1, 2, 3, 4, 5, 6, 7] as const;
+
+export const usernameSchema = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .regex(/^[a-z][a-z0-9_]{3,19}$/, "아이디는 영문 소문자로 시작하고, 영문·숫자·밑줄(_)로 4~20자여야 해요.");
+
 export const signupSchema = z
   .object({
-    name: z.string().trim().min(2, "이름은 2자 이상 입력하세요.").max(20, "이름은 20자 이하로 입력하세요."),
-    email: z.string().trim().email("이메일 형식이 올바르지 않아요. 예: you@example.com"),
+    username: usernameSchema,
     password: z
       .string()
       .min(8, "비밀번호는 8자 이상이어야 해요. 영문과 숫자를 섞어 주세요.")
       .regex(/[A-Za-z]/, "비밀번호에 영문을 1자 이상 넣어 주세요.")
       .regex(/[0-9]/, "비밀번호에 숫자를 1자 이상 넣어 주세요."),
     passwordConfirm: z.string(),
-    inviteCode: z.string().trim().min(1, "운영진에게 받은 7기 인증 코드를 입력하세요."),
+    name: z.string().trim().min(2, "이름은 2자 이상 입력하세요.").max(20, "이름은 20자 이하로 입력하세요."),
+    email: z.string().trim().toLowerCase().email("이메일 형식이 올바르지 않아요. 예: you@example.com"),
+    emailToken: z.string().min(1, "이메일 인증을 먼저 마쳐 주세요."),
+    cohort: z.coerce
+      .number({ invalid_type_error: "기본학교 기수를 선택해 주세요." })
+      .int()
+      .refine((n) => (COHORTS as readonly number[]).includes(n), "기본학교 기수를 선택해 주세요."),
   })
   .refine((v) => v.password === v.passwordConfirm, {
     path: ["passwordConfirm"],

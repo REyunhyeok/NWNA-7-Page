@@ -13,20 +13,31 @@ export const authOptions: NextAuthOptions = {
     CredentialsProvider({
       name: "이메일",
       credentials: {
-        email: { label: "이메일", type: "email" },
+        login: { label: "아이디 또는 이메일", type: "text" },
         password: { label: "비밀번호", type: "password" },
       },
       async authorize(raw) {
         const parsed = loginSchema.safeParse(raw);
         if (!parsed.success) return null;
 
-        const user = await prisma.user.findUnique({
-          where: { email: parsed.data.email.toLowerCase() },
-        });
+        let user;
+        try {
+          const login = parsed.data.login.toLowerCase();
+          user = login.includes("@")
+            ? await prisma.user.findUnique({ where: { email: login } })
+            : await prisma.user.findFirst({ where: { username: login } });
+        } catch (e) {
+          // DB 연결 실패를 비밀번호 오류로 안내하지 않도록 따로 알린다
+          console.error("[auth] db error", e);
+          throw new Error("SERVER");
+        }
         if (!user) return null;
 
         const ok = await bcrypt.compare(parsed.data.password, user.passwordHash);
         if (!ok) return null;
+        // 비밀번호가 맞은 사람에게만 승인 상태를 알려 준다
+        if (user.status === "PENDING") throw new Error("PENDING");
+        if (user.status !== "ACTIVE") throw new Error("REJECTED");
 
         return { id: user.id, name: user.name, email: user.email, role: user.role };
       },

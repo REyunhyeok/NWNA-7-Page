@@ -41,6 +41,11 @@ export default function UserMenu({ name, role }: { name: string; role: string })
             </p>
           </div>
           <div className="my-1 h-px bg-border" />
+          {role === "ADMIN" && (
+            <Link href="/admin/requests" role="menuitem" onClick={() => setOpen(false)} className="flex h-10 cursor-pointer items-center rounded-lg px-3 text-sm font-semibold hover:bg-muted">
+              가입 신청 관리
+            </Link>
+          )}
           <Link href="/profile" role="menuitem" onClick={() => setOpen(false)} className="flex h-10 cursor-pointer items-center gap-2.5 rounded-lg px-3 text-sm hover:bg-muted">  내 프로필
           </Link>
           <button

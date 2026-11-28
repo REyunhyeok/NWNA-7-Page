@@ -1,61 +1,218 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState, useTransition } from "react";
 import { useFormState } from "react-dom";
 import SubmitButton from "@/components/SubmitButton";
 import FieldError from "@/components/ui/FieldError";
 import { errorProps, useFocusFirstError } from "@/lib/useFocusFirstError";
-import { signupAction, type SignupState } from "./actions";
+import { COHORTS } from "@/lib/validators";
+import { applySignup, checkUsername, sendSignupCode, verifySignupCode, type CodeResult, type SignupState } from "./actions";
 
-const fields = [
-  { name: "name", label: "이름", type: "text", autoComplete: "name", placeholder: "홍길동", hint: "" },
-  { name: "email", label: "이메일", type: "email", autoComplete: "email", placeholder: "you@example.com", hint: "" },
-  { name: "password", label: "비밀번호", type: "password", autoComplete: "new-password", placeholder: "", hint: "영문과 숫자를 섞어 8자 이상" },
-  { name: "passwordConfirm", label: "비밀번호 확인", type: "password", autoComplete: "new-password", placeholder: "", hint: "" },
-] as const;
+function Note({ id, r }: { id: string; r: CodeResult | null }) {
+  if (!r) return null;
+  return (
+    <p id={id} role={r.ok ? "status" : "alert"} className={`mt-1.5 text-sm font-medium ${r.ok ? "text-accent" : "text-danger"}`}>
+      {r.message}
+    </p>
+  );
+}
 
 export default function SignupForm() {
   const ref = useRef<HTMLFormElement>(null);
-  const [state, action] = useFormState<SignupState, FormData>(signupAction, {});
-  const e = state.errors ?? {};
+  const [state, action] = useFormState<SignupState, FormData>(applySignup, {});
   useFocusFirstError(ref, state);
-  const count = Object.keys(e).length;
+
+  // 제출 뒤 고치기 시작한 칸은 예전 오류를 숨긴다. 기록은 제출 결과(state)마다 따로 두어, 새 결과가 오면 즉시 비어 있다
+  const [editLog, setEditLog] = useState<{ for: SignupState; keys: Record<string, boolean> }>({ for: state, keys: {} });
+  const edited = editLog.for === state ? editLog.keys : {};
+  const markEdited = (n: string) =>
+    setEditLog((prev) => {
+      const keys = prev.for === state ? prev.keys : {};
+      return keys[n] ? prev : { for: state, keys: { ...keys, [n]: true } };
+    });
+  const e = Object.fromEntries(Object.entries(state.errors ?? {}).filter(([k]) => !(edited[k] || (k === "emailToken" && edited.email)))) as NonNullable<SignupState["errors"]>;
+
+  const [email, setEmail] = useState("");
+  const [code, setCode] = useState("");
+  const [token, setToken] = useState("");
+  const [sent, setSent] = useState<CodeResult | null>(null);
+  const [verified, setVerified] = useState<CodeResult | null>(null);
+  const [idCheck, setIdCheck] = useState<CodeResult | null>(null);
+  const [sending, startSend] = useTransition();
+  const [verifying, startVerify] = useTransition();
+
+  const count = Object.keys(e).filter((k) => k !== "form").length;
+  const emailError = e.email ?? e.emailToken;
 
   return (
-    <form ref={ref} action={action} className="space-y-5" noValidate>
+    <form
+      ref={ref}
+      action={action}
+      className="space-y-5"
+      noValidate
+      onInput={(ev) => {
+        const n = (ev.target as HTMLInputElement).name;
+        if (n) markEdited(n);
+      }}
+      onChange={(ev) => {
+        const n = (ev.target as HTMLSelectElement).name;
+        if (n) markEdited(n);
+      }}
+    >
       {count > 1 && (
-        <p role="alert" className="rounded-md border border-danger/40 bg-danger-soft px-4 py-3 text-sm font-medium text-danger">
+        <p role="alert" className="rounded-2xl border border-danger/40 bg-danger-soft px-4 py-3 text-sm font-medium text-danger">
           입력 내용 {count}곳을 확인해 주세요.
         </p>
       )}
+
+      {/* 아이디 */}
       <div>
-        <label htmlFor="inviteCode" className="label">7기 인증 코드</label>
-        <input id="inviteCode" name="inviteCode" required autoComplete="off" className="input uppercase tracking-wide" placeholder="운영진에게 받은 코드" {...errorProps("inviteCode", e.inviteCode)} />
-        <FieldError name="inviteCode" error={e.inviteCode} />
+        <label htmlFor="username" className="label">
+          아이디 <span className="hint">· 영문 소문자로 시작, 4~20자</span>
+        </label>
+        <input
+          id="username"
+          name="username"
+          autoComplete="username"
+          autoCapitalize="none"
+          spellCheck={false}
+          required
+          className="input"
+          onBlur={async (ev) => setIdCheck(ev.target.value ? await checkUsername(ev.target.value) : null)}
+          onChange={() => setIdCheck(null)}
+          {...errorProps("username", e.username)}
+        />
+        {e.username ? <FieldError name="username" error={e.username} /> : <Note id="username-check" r={idCheck} />}
       </div>
-      {fields.map((f) => (
-        <div key={f.name}>
-          <label htmlFor={f.name} className="label">
-            {f.label} {f.hint && <span className="hint">· {f.hint}</span>}
-          </label>
+
+      {/* 비밀번호 */}
+      <div>
+        <label htmlFor="password" className="label">
+          비밀번호 <span className="hint">· 영문과 숫자를 섞어 8자 이상</span>
+        </label>
+        <input id="password" name="password" type="password" autoComplete="new-password" required className="input" {...errorProps("password", e.password)} />
+        <FieldError name="password" error={e.password} />
+      </div>
+      <div>
+        <label htmlFor="passwordConfirm" className="label">비밀번호 확인</label>
+        <input id="passwordConfirm" name="passwordConfirm" type="password" autoComplete="new-password" required className="input" {...errorProps("passwordConfirm", e.passwordConfirm)} />
+        <FieldError name="passwordConfirm" error={e.passwordConfirm} />
+      </div>
+
+      {/* 이름 */}
+      <div>
+        <label htmlFor="name" className="label">이름</label>
+        <input id="name" name="name" autoComplete="name" required placeholder="홍길동" className="input" {...errorProps("name", e.name)} />
+        <FieldError name="name" error={e.name} />
+      </div>
+
+      {/* 이메일 + 인증 */}
+      <div>
+        <label htmlFor="email" className="label">이메일</label>
+        <div className="flex gap-2">
           <input
-            id={f.name}
-            name={f.name}
-            type={f.type}
-            autoComplete={f.autoComplete}
-            placeholder={f.placeholder}
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
             required
-            className="input"
-            {...errorProps(f.name, e[f.name])}
+            value={email}
+            readOnly={!!token}
+            onChange={(ev) => {
+              setEmail(ev.target.value);
+              setSent(null);
+              setVerified(null);
+              setToken("");
+            }}
+            placeholder="you@example.com"
+            className="input read-only:bg-muted"
+            {...errorProps("email", emailError)}
           />
-          <FieldError name={f.name} error={e[f.name]} />
+          {token ? (
+            <button
+              type="button"
+              className="btn-ghost h-12 shrink-0 px-5"
+              onClick={() => {
+                setToken("");
+                setVerified(null);
+                setSent(null);
+                setCode("");
+              }}
+            >
+              변경
+            </button>
+          ) : (
+            <button
+              type="button"
+              disabled={sending || !email}
+              className="btn-ghost h-12 shrink-0 px-5"
+              onClick={() => startSend(async () => setSent(await sendSignupCode(email)))}
+            >
+              {sending ? "보내는 중…" : sent?.ok ? "다시 받기" : "인증번호 받기"}
+            </button>
+          )}
         </div>
-      ))}
+        {emailError ? <FieldError name="email" error={emailError} /> : !token && <Note id="email-sent" r={sent} />}
+        <input type="hidden" name="emailToken" value={token} />
+
+        {sent?.ok && !token && (
+          <div className="mt-3">
+            <label htmlFor="code" className="label">인증번호 6자리</label>
+            <div className="flex gap-2">
+              <input
+                id="code"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                maxLength={6}
+                value={code}
+                onChange={(ev) => setCode(ev.target.value.replace(/\D/g, ""))}
+                placeholder="000000"
+                className="input tracking-[0.3em]"
+                aria-invalid={verified ? !verified.ok : false}
+                aria-describedby={verified ? "code-check" : undefined}
+              />
+              <button
+                type="button"
+                disabled={verifying || code.length !== 6}
+                className="btn-primary h-12 shrink-0 px-6"
+                onClick={() =>
+                  startVerify(async () => {
+                    const r = await verifySignupCode(email, code);
+                    setVerified(r);
+                    if (r.ok && r.token) setToken(r.token);
+                  })
+                }
+              >
+                {verifying ? "확인 중…" : "확인"}
+              </button>
+            </div>
+            <Note id="code-check" r={verified} />
+          </div>
+        )}
+        {token && <Note id="email-verified" r={verified} />}
+      </div>
+
+      {/* 기수 */}
+      <div>
+        <label htmlFor="cohort" className="label">기본학교 기수</label>
+        <select id="cohort" name="cohort" required defaultValue="" className="input cursor-pointer" {...errorProps("cohort", e.cohort)}>
+          <option value="" disabled>
+            몇 기인지 선택하세요
+          </option>
+          {COHORTS.map((n) => (
+            <option key={n} value={n}>
+              {n}기
+            </option>
+          ))}
+        </select>
+        <FieldError name="cohort" error={e.cohort} />
+      </div>
+
       {e.form && <p role="alert" className="field-error">{e.form}</p>}
-      {count === 1 && <p role="alert" className="sr-only">{Object.values(e)[0]}</p>}
-      <SubmitButton className="btn-primary w-full" pendingText="가입 처리 중…">
-        가입하기
+      <SubmitButton className="btn-primary h-12 w-full" pendingText="신청하는 중…">
+        가입 신청하기
       </SubmitButton>
+      <p className="text-sm text-secondary">운영진이 이름과 기수를 확인한 뒤 승인하면, 이메일로 알려 드리고 로그인할 수 있습니다.</p>
     </form>
   );
 }

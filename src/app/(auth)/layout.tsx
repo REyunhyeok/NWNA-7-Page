@@ -1,27 +1,32 @@
-const perks = [
-  "동지들이 직접 써 본 AI 프롬프트와 스킬",
-  "각자 만든 홈페이지 소개와 피드백",
-  "강의자료·과제·프로젝트 문서 자료실",
-  "함께 공부하고 만들 동지 찾기",
+const steps = [
+  ["가입 신청서", "아이디, 비밀번호, 이름을 적고 기본학교 기수를 고릅니다."],
+  ["이메일 인증", "같은 화면에서 6자리 인증번호를 받아 입력합니다."],
+  ["운영진 승인", "운영진이 이름과 기수를 확인하면 승인 메일이 갑니다."],
 ];
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="container-page grid min-h-[calc(100vh-12rem)] items-center gap-12 py-12 lg:grid-cols-2 lg:py-20">
-      <aside className="hidden h-full flex-col justify-between rounded-lg bg-primary p-10 text-primary-fg lg:flex">
+      <aside className="on-dark hidden h-full flex-col justify-between rounded-[28px] bg-[#0A0A0A] p-10 text-white lg:flex">
         <div>
-          <p className="text-sm font-semibold opacity-80">새말새몸짓 기본학교 7기</p>
-          <h2 className="mt-4 font-display text-3xl leading-snug">
-            동지들의 배움이
+          <p className="text-sm font-semibold text-white/60">새말새몸짓 기본학교 7기</p>
+          <h2 className="mt-4 font-display text-5xl">
+            기본학교
             <br />
-            쌓이는 곳
+            동지만 들어옵니다
           </h2>
         </div>
-        <ul className="mt-12 divide-y divide-white/15 border-y border-white/15">
-          {perks.map((t) => (
-            <li key={t} className="py-3.5 opacity-90">{t}</li>
+        <ol className="mt-12">
+          {steps.map(([t, d], i) => (
+            <li key={t} className="grid grid-cols-[48px_1fr] gap-3 border-t border-white/15 py-4">
+              <span className="font-display text-3xl">{i + 1}</span>
+              <div>
+                <p className="font-semibold">{t}</p>
+                <p className="mt-0.5 text-sm text-white/60">{d}</p>
+              </div>
+            </li>
           ))}
-        </ul>
+        </ol>
       </aside>
       <div className="mx-auto w-full max-w-sm">{children}</div>
     </div>

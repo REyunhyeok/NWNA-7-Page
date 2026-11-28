@@ -19,7 +19,7 @@ const H2 = "font-display text-[44px] sm:text-[64px] lg:text-[80px]";
 
 export default async function Landing() {
   const [members, skills, sites, files, byCategory, byFolder] = await Promise.all([
-    prisma.user.count(),
+    prisma.user.count({ where: { status: "ACTIVE" } }),
     prisma.skill.count(),
     prisma.site.count(),
     prisma.fileItem.count(),
@@ -119,7 +119,7 @@ export default async function Landing() {
             </h1>
             <div className="mt-6 flex flex-col gap-6 lg:mt-8 lg:flex-row lg:items-end lg:justify-between">
               <p data-enter-up className="hero__lead max-w-[46ch] text-lg leading-relaxed text-secondary" style={{ ["--i" as string]: 1 }}>
-                쓸 만한 프롬프트와 Claude 스킬은 카드로 올려 바로 복사하고, 강의자료와 과제는 폴더별로 모읍니다. 7기 인증 코드로 가입한 동지만 봅니다.
+                쓸 만한 프롬프트와 Claude 스킬은 카드로 올려 바로 복사하고, 강의자료와 과제는 폴더별로 모읍니다. 운영진이 승인한 기본학교 동지만 봅니다.
               </p>
               <div data-enter-up className="flex shrink-0 gap-3" style={{ ["--i" as string]: 2 }}>
                 <Link href="/signup" className="btn-primary h-12 flex-1 px-7 sm:flex-none">
@@ -148,7 +148,7 @@ export default async function Landing() {
             <h2 id="spaces-h" className={`${H2} lg:col-span-6`}>
               네 공간
             </h2>
-            <p className="max-w-[40ch] text-lg text-secondary lg:col-span-5 lg:col-start-7">가입하면 모두 열립니다. 로그인한 7기 동지에게만 보입니다.</p>
+            <p className="max-w-[40ch] text-lg text-secondary lg:col-span-5 lg:col-start-7">가입이 승인되면 모두 열립니다. 로그인한 동지에게만 보입니다.</p>
           </div>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             {spaces.map((s, i) => (
@@ -175,14 +175,14 @@ export default async function Landing() {
             <h2 id="join-h" className={`${H2} lg:col-span-6`}>
               가입 절차
             </h2>
-            <p className="max-w-[40ch] text-lg text-secondary lg:col-span-5 lg:col-start-7">인증 코드는 운영진이 7기 단톡방에서 알려 줍니다.</p>
+            <p className="max-w-[40ch] text-lg text-secondary lg:col-span-5 lg:col-start-7">신청서를 보내면 운영진이 이름과 기수를 직접 확인하고 승인합니다.</p>
           </div>
           <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-6">
             <ol>
               {[
-                ["인증 코드 받기", "7기 단톡방이나 운영진에게 가입용 인증 코드를 받습니다."],
-                ["가입 화면에 입력하기", "인증 코드, 이름, 이메일, 비밀번호를 한 화면에 적습니다."],
-                ["첫 글 올리기", "프로필을 채우고 자주 쓰는 프롬프트나 강의 노트를 올립니다."],
+                ["가입 신청서 쓰기", "아이디, 비밀번호, 이름을 적고 기본학교 기수를 고릅니다."],
+                ["이메일 인증", "이메일로 받은 6자리 인증번호를 같은 화면에서 입력합니다."],
+                ["운영진 승인", "운영진이 이름과 기수를 확인하고 승인하면 이메일로 알려 드립니다."],
               ].map(([t, d], i) => (
                 <li key={t} className="grid grid-cols-[64px_1fr] gap-4 border-t border-border-strong py-5 last:border-b">
                   <span className="font-display text-[40px] leading-none text-foreground">{i + 1}</span>
@@ -193,13 +193,16 @@ export default async function Landing() {
                 </li>
               ))}
             </ol>
-            <div data-visual data-ui role="img" aria-label="가입 화면: 7기 인증 코드 입력칸과 가입하기 버튼" className="rounded-[24px] bg-surface p-7 sm:p-9">
-              <p className="font-display text-3xl">회원가입</p>
-              <p className="mt-6 text-sm font-semibold">7기 인증 코드</p>
-              <div className="mt-2 flex h-12 items-center rounded-xl border-2 border-foreground px-4 tracking-wide">GIBON-7</div>
-              <p className="mt-4 text-sm font-semibold">이름</p>
-              <div className="mt-2 h-12 rounded-xl border border-border-strong" />
-              <div className="mt-6 flex h-12 items-center justify-center rounded-full bg-foreground font-semibold text-background">가입하기</div>
+            <div data-visual data-ui role="img" aria-label="가입 신청 화면: 이메일 인증과 기수 선택" className="rounded-[24px] bg-surface p-7 sm:p-9">
+              <p className="font-display text-3xl">가입 신청</p>
+              <p className="mt-6 text-sm font-semibold">이메일</p>
+              <div className="mt-2 flex gap-2">
+                <div className="flex h-12 flex-1 items-center rounded-xl border border-border-strong px-4 text-tertiary">you@example.com</div>
+                <div className="flex h-12 items-center rounded-full border border-border-strong px-4 text-sm font-semibold">인증번호 받기</div>
+              </div>
+              <p className="mt-4 text-sm font-semibold">기본학교 기수</p>
+              <div className="mt-2 flex h-12 items-center rounded-xl border-2 border-foreground px-4 font-semibold">7기</div>
+              <div className="mt-6 flex h-12 items-center justify-center rounded-full bg-foreground font-semibold text-background">가입 신청하기</div>
             </div>
           </div>
           {/* moment: marquee-row (올라오는 자료의 종류) */}
@@ -230,11 +233,11 @@ export default async function Landing() {
           </div>
           <dl className="lg:col-span-6 lg:col-start-7">
             {[
-              ["누가 가입할 수 있나요?", "새말새몸짓 기본학교 7기 동지만 가입할 수 있습니다. 가입할 때 운영진이 알려 준 인증 코드를 입력합니다."],
-              ["올린 글은 누가 보나요?", "로그인한 7기 동지만 봅니다. 가입하지 않은 사람에게는 이 첫 화면과 소개 페이지만 보입니다."],
+              ["누가 가입할 수 있나요?", "새말새몸짓 기본학교 동지만 가입할 수 있습니다. 신청서를 보내면 운영진이 이름과 기수를 확인하고 승인합니다."],
+              ["올린 글은 누가 보나요?", "승인받고 로그인한 동지만 봅니다. 가입하지 않은 사람에게는 이 첫 화면과 소개 페이지만 보입니다."],
               ["파일은 얼마나 큰 것까지 올릴 수 있나요?", `한 파일에 ${maxMb}MB까지 올릴 수 있고, 내려받을 때는 원래 파일 이름 그대로 받습니다.`],
               ["내가 올린 글은 지울 수 있나요?", "글, 댓글, 파일은 올린 본인과 운영진이 고치거나 지울 수 있습니다."],
-              ["인증 코드를 잊어버렸어요.", "7기 단톡방이나 운영진에게 다시 받으세요. 코드는 이 사이트에 적어 두지 않습니다."],
+              ["승인됐는지 어떻게 알 수 있나요?", "가입할 때 적은 이메일로 승인 메일이 갑니다. 그때부터 아이디로 로그인할 수 있습니다."],
             ].map(([q, a]) => (
               <div key={q} className="border-t border-border-strong py-5 last:border-b">
                 <dt className="text-xl font-bold tracking-[-0.02em]">{q}</dt>

@@ -5,8 +5,8 @@ import { getSession } from "@/lib/auth";
 import SignupForm from "./SignupForm";
 
 export const metadata: Metadata = {
-  title: "가입하기",
-  description: "운영진에게 받은 7기 인증 코드로 기본학교 7기 커뮤니티에 합류하세요.",
+  title: "가입 신청",
+  description: "이메일 인증 후 가입을 신청하면 운영진이 확인하고 승인합니다.",
 };
 
 export default async function SignupPage() {
@@ -14,13 +14,13 @@ export default async function SignupPage() {
 
   return (
     <>
-      <h1 className="font-display text-3xl">회원가입</h1>
-      <p className="mt-2 text-secondary">운영진에게 받은 7기 인증 코드가 필요해요.</p>
+      <h1 className="font-display text-5xl">가입 신청</h1>
+      <p className="mt-3 text-secondary">이메일 인증 후 신청서를 보내면, 운영진이 기본학교 동지인지 확인하고 승인합니다.</p>
       <div className="mt-8">
         <SignupForm />
       </div>
       <p className="mt-8 text-sm text-secondary">
-        이미 계정이 있나요?{" "}
+        이미 승인받았나요?{" "}
         <Link href="/login" className="link">로그인</Link>
       </p>
     </>

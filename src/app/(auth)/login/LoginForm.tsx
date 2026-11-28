@@ -16,21 +16,26 @@ export default function LoginForm() {
     e.preventDefault();
     setError(null);
     const form = new FormData(e.currentTarget);
-    if (!form.get("email") || !form.get("password")) {
-      setError("이메일과 비밀번호를 모두 입력하세요.");
+    if (!form.get("login") || !form.get("password")) {
+      setError("아이디(또는 이메일)와 비밀번호를 모두 입력하세요.");
       emailRef.current?.focus();
       return;
     }
     setLoading(true);
     const res = await signIn("credentials", {
-      email: form.get("email"),
+      login: form.get("login"),
       password: form.get("password"),
       redirect: false,
     });
     setLoading(false);
 
     if (!res || res.error) {
-      setError("이메일 또는 비밀번호가 맞지 않아요. 대소문자와 오타를 확인해 주세요.");
+      const messages: Record<string, string> = {
+        PENDING: "가입 신청을 운영진이 확인하고 있어요. 승인되면 이메일로 알려 드릴게요.",
+        REJECTED: "가입 신청이 승인되지 않았어요. 기본학교 동지라면 운영진에게 연락해 주세요.",
+        SERVER: "지금 서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.",
+      };
+      setError(messages[res?.error ?? ""] ?? "아이디(이메일) 또는 비밀번호가 맞지 않아요. 오타를 확인해 주세요.");
       emailRef.current?.focus();
       return;
     }
@@ -52,12 +57,12 @@ export default function LoginForm() {
   return (
     <form onSubmit={onSubmit} className="space-y-5" noValidate>
       {params.get("joined") && (
-        <p role="status" className="flex items-center gap-2 rounded-md border border-border bg-muted px-4 py-3 text-sm font-medium">  가입이 완료되었어요. 로그인해 주세요.
+        <p role="status" className="flex items-center gap-2 rounded-md border border-border bg-muted px-4 py-3 text-sm font-medium">  가입 신청을 받았어요. 운영진 승인 후 로그인할 수 있어요.
         </p>
       )}
       <div>
-        <label htmlFor="email" className="label">이메일</label>
-        <input ref={emailRef} id="email" name="email" type="email" required autoComplete="email" className="input" placeholder="you@example.com" {...invalid} />
+        <label htmlFor="login" className="label">아이디 또는 이메일</label>
+        <input ref={emailRef} id="login" name="login" required autoComplete="username" autoCapitalize="none" spellCheck={false} className="input" {...invalid} />
       </div>
       <div>
         <label htmlFor="password" className="label">비밀번호</label>
