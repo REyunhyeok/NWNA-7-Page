@@ -13,7 +13,7 @@
 
 ## 📊 개발 현황
 
-> 마지막 업데이트: **2026-11-29** · 기준 커밋 `b4cb64b` · 이 섹션은 작업이 진행될 때마다 갱신합니다.
+> 마지막 업데이트: **2026-11-29** · 기준 커밋 `9ad1227` · 이 섹션은 작업이 진행될 때마다 갱신합니다.
 
 ### 한눈에 보기
 
@@ -62,7 +62,7 @@
 - [ ] Storage: Neon(Postgres) 연결 → `DATABASE_URL`
 - [ ] Storage: Blob 연결 → `BLOB_READ_WRITE_TOKEN`
 - [ ] 환경 변수: `NEXTAUTH_SECRET`, `ADMIN_USERNAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME`
-- [ ] 메일 환경 변수: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` (아래 '메일 설정') — 없으면 가입 인증번호가 나가지 않음
+- [ ] **(지금 할 일)** 메일 환경 변수: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` (아래 '메일 설정') — 없으면 가입 인증번호가 나가지 않음
 - [ ] (정리) 더 이상 쓰지 않는 `COHORT_INVITE_CODE` 환경 변수 삭제
 - [ ] 운영에서 관리자 로그인·스킬 등록·파일 업로드 확인
 - [ ] 카카오톡 미리보기 확인 (안 바뀌면 카카오 공유 디버거에서 캐시 초기화)
@@ -81,7 +81,7 @@
 | Vercel 개별 배포 주소는 잠겨 있음 | 그 주소로 공유하면 "Protected Deployment" 미리보기 | 대표(Production) 주소로 공유하거나 Deployment Protection 끄기 |
 | Taste Skill 관문 검사 미해결 항목 | 기능에는 영향 없음 | "네 공간" 카드 4개가 같은 모양(card-layout), 휴대폰에서 섹션 간격 차이(section-gaps), marquee 정지 버튼 포커스 판정(focus-visible), marquee 줄 1건(키트 자체) |
 | 로컬 DB가 꺼지면 로그인 화면이 "비밀번호가 맞지 않아요"로 안내 | 원인을 잘못 알려 줌 | 서버 오류와 비밀번호 오류를 구분해 안내하도록 개선 필요 |
-| `5005c48` Production 배포 실패 (25초) | 가입 방식 변경이 운영에 반영 안 됨 | 같은 커밋의 Preview는 성공. 작업 브랜치 Preview와 Production이 동시에 DB 구조를 바꾸다 부딪친 것으로 추정 → `vercel.json`에서 작업 브랜치 Preview 배포를 끄고 재배포 |
+| ~~`5005c48` Production 배포 실패~~ | ✅ 해결 (`851cbbc` 배포 성공) | 작업 브랜치 Preview와 Production이 동시에 DB 구조를 바꾸다 부딪친 것으로 추정 → `vercel.json`에서 작업 브랜치 Preview 배포를 끔 |
 | 실제 메일 발송 미검증 | 테스트 환경에 SMTP가 없어 로그 모드로만 확인 | Vercel에 SMTP 설정 후 직접 가입 신청해 확인 |
 | 아이디 중복은 코드에서만 막음 | 같은 순간에 같은 아이디로 두 명이 신청하면 둘 다 접수될 수 있음 | 운영진 승인 단계에서 확인. DB 유니크 제약은 경고 없는 마이그레이션 방법을 정한 뒤 추가 |
 | `npm audit` 남은 항목 | Next 14의 서버 액션 DoS·SSRF 등(높음), zod·postcss | Next 15/16, zod 4 메이저 업그레이드 필요. 이미지 최적화 RCE(심각)는 `images.unoptimized`로 경로 차단 |
@@ -102,6 +102,7 @@
 
 | 날짜 | 커밋 | 내용 |
 | --- | --- | --- |
+| 2026-11-29 | `9ad1227` | 가입 인증번호 유효 시간 3분, 남은 시간 표시 |
 | 2026-11-29 | `b4cb64b` | 작업 브랜치 Preview 배포 끄기 (Production 빌드 실패 원인으로 추정되는 동시 DB 반영 방지), Production 재배포 |
 | 2026-11-28 | `3162ae4` | **가입 방식 변경** — 한 페이지 가입 신청(이메일 인증·기수 선택) + 운영진 승인(`/admin/requests`), 아이디 로그인, 보안 업데이트(next 14.2.35, next-auth 4.24.15, nodemailer 10.4.1) |
 | 2026-11-28 | `b14187e` | **디자인 v4** — awwwards 느낌: 큰 고딕 디스플레이 제목, 흑백, 알약 버튼, 장식 아이콘 전부 제거 |
