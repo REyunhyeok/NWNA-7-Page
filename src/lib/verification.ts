@@ -1,8 +1,9 @@
 import { createHash, createHmac, randomInt, timingSafeEqual } from "crypto";
 import { prisma } from "./prisma";
 
-/** 가입용 이메일 인증번호: 6자리, 10분 유효, 코드당 5번까지 시도, 같은 이메일은 60초에 한 번·1시간에 5번까지 발송 */
-const TTL_MS = 10 * 60 * 1000;
+/** 가입용 이메일 인증번호: 6자리, 3분 유효, 코드당 5번까지 시도, 같은 이메일은 60초에 한 번·1시간에 5번까지 발송 */
+export const CODE_TTL_SEC = 180;
+const TTL_MS = CODE_TTL_SEC * 1000;
 const RESEND_MS = 60 * 1000;
 const MAX_PER_HOUR = 5;
 const MAX_ATTEMPTS = 5;

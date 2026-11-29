@@ -43,7 +43,7 @@ export async function sendSignupCode(rawEmail: string): Promise<CodeResult> {
     console.error("[signup] mail failed", e);
     return { ok: false, message: "인증번호 메일을 보내지 못했어요. 잠시 뒤 다시 시도해 주세요." };
   }
-  return { ok: true, message: "인증번호를 보냈어요. 10분 안에 입력해 주세요. 메일이 안 보이면 스팸함도 확인해 주세요." };
+  return { ok: true, message: "인증번호를 보냈어요. 3분 안에 입력해 주세요. 메일이 안 보이면 스팸함도 확인해 주세요." };
 }
 
 /** [확인] — 맞으면 이 이메일이 인증됐다는 서명 토큰을 돌려준다 */
@@ -58,7 +58,7 @@ export async function verifySignupCode(rawEmail: string, code: string): Promise<
       ok: false,
       message: {
         WRONG: "인증번호가 맞지 않아요. 메일에 적힌 6자리를 다시 확인해 주세요.",
-        EXPIRED: "인증번호 유효 시간(10분)이 지났어요. 인증번호를 다시 받아 주세요.",
+        EXPIRED: "인증번호 유효 시간(3분)이 지났어요. [다시 받기]를 눌러 새 번호를 받아 주세요.",
         LOCKED: "인증번호를 5번 틀렸어요. 인증번호를 다시 받아 주세요.",
         NONE: "먼저 [인증번호 받기]를 눌러 주세요.",
       }[result],

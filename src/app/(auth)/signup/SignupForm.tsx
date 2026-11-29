@@ -1,11 +1,13 @@
 "use client";
 
-import { useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useFormState } from "react-dom";
 import SubmitButton from "@/components/SubmitButton";
 import FieldError from "@/components/ui/FieldError";
 import { errorProps, useFocusFirstError } from "@/lib/useFocusFirstError";
 import { COHORTS } from "@/lib/validators";
+
+const CODE_TTL_SEC = 180; // src/lib/verification.ts 와 같은 값
 import { applySignup, checkUsername, sendSignupCode, verifySignupCode, type CodeResult, type SignupState } from "./actions";
 
 function Note({ id, r }: { id: string; r: CodeResult | null }) {
@@ -39,6 +41,16 @@ export default function SignupForm() {
   const [verified, setVerified] = useState<CodeResult | null>(null);
   const [idCheck, setIdCheck] = useState<CodeResult | null>(null);
   const [sending, startSend] = useTransition();
+  // 인증번호 남은 시간 (서버도 3분이 지나면 거절한다. 화면 표시는 안내용)
+  const [expiresAt, setExpiresAt] = useState<number | null>(null);
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (!expiresAt) return;
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, [expiresAt]);
+  const left = expiresAt ? Math.max(0, Math.ceil((expiresAt - now) / 1000)) : 0;
+  const leftText = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
   const [verifying, startVerify] = useTransition();
 
   const count = Object.keys(e).filter((k) => k !== "form").length;
@@ -121,6 +133,7 @@ export default function SignupForm() {
             onChange={(ev) => {
               setEmail(ev.target.value);
               setSent(null);
+              setExpiresAt(null);
               setVerified(null);
               setToken("");
             }}
@@ -146,7 +159,18 @@ export default function SignupForm() {
               type="button"
               disabled={sending || !email}
               className="btn-ghost h-12 shrink-0 px-5"
-              onClick={() => startSend(async () => setSent(await sendSignupCode(email)))}
+              onClick={() =>
+                startSend(async () => {
+                  const r = await sendSignupCode(email);
+                  setSent(r);
+                  if (r.ok) {
+                    setExpiresAt(Date.now() + CODE_TTL_SEC * 1000);
+                    setNow(Date.now());
+                    setVerified(null);
+                    setCode("");
+                  }
+                })
+              }
             >
               {sending ? "보내는 중…" : sent?.ok ? "다시 받기" : "인증번호 받기"}
             </button>
@@ -157,7 +181,12 @@ export default function SignupForm() {
 
         {sent?.ok && !token && (
           <div className="mt-3">
-            <label htmlFor="code" className="label">인증번호 6자리</label>
+            <div className="flex items-baseline justify-between">
+              <label htmlFor="code" className="label">인증번호 6자리</label>
+              <span className={`tabular-nums text-sm font-semibold ${left > 0 ? "text-accent" : "text-danger"}`} aria-live="off">
+                {left > 0 ? `남은 시간 ${leftText}` : "시간이 지났어요 · 다시 받아 주세요"}
+              </span>
+            </div>
             <div className="flex gap-2">
               <input
                 id="code"
@@ -173,7 +202,7 @@ export default function SignupForm() {
               />
               <button
                 type="button"
-                disabled={verifying || code.length !== 6}
+                disabled={verifying || code.length !== 6 || left === 0}
                 className="btn-primary h-12 shrink-0 px-6"
                 onClick={() =>
                   startVerify(async () => {

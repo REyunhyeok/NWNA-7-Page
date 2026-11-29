@@ -40,7 +40,7 @@ export async function sendMail({ to, subject, text }: { to: string; subject: str
 export const mailTemplates = {
   code: (code: string) => ({
     subject: `[${SITE.shortName}] 가입 인증번호 ${code}`,
-    text: `${SITE.name} 가입 인증번호입니다.\n\n${code}\n\n10분 안에 가입 화면에 입력해 주세요. 직접 요청하지 않았다면 이 메일은 무시하셔도 됩니다.`,
+    text: `${SITE.name} 가입 인증번호입니다.\n\n${code}\n\n3분 안에 가입 화면에 입력해 주세요. 직접 요청하지 않았다면 이 메일은 무시하셔도 됩니다.`,
   }),
   newRequest: (name: string, cohort: number, email: string) => ({
     subject: `[${SITE.shortName}] 새 가입 신청: ${name} (기본학교 ${cohort}기)`,
