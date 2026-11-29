@@ -81,6 +81,7 @@
 | Vercel 개별 배포 주소는 잠겨 있음 | 그 주소로 공유하면 "Protected Deployment" 미리보기 | 대표(Production) 주소로 공유하거나 Deployment Protection 끄기 |
 | Taste Skill 관문 검사 미해결 항목 | 기능에는 영향 없음 | "네 공간" 카드 4개가 같은 모양(card-layout), 휴대폰에서 섹션 간격 차이(section-gaps), marquee 정지 버튼 포커스 판정(focus-visible), marquee 줄 1건(키트 자체) |
 | 로컬 DB가 꺼지면 로그인 화면이 "비밀번호가 맞지 않아요"로 안내 | 원인을 잘못 알려 줌 | 서버 오류와 비밀번호 오류를 구분해 안내하도록 개선 필요 |
+| `5005c48` Production 배포 실패 (25초) | 가입 방식 변경이 운영에 반영 안 됨 | 같은 커밋의 Preview는 성공. 작업 브랜치 Preview와 Production이 동시에 DB 구조를 바꾸다 부딪친 것으로 추정 → `vercel.json`에서 작업 브랜치 Preview 배포를 끄고 재배포 |
 | 실제 메일 발송 미검증 | 테스트 환경에 SMTP가 없어 로그 모드로만 확인 | Vercel에 SMTP 설정 후 직접 가입 신청해 확인 |
 | 아이디 중복은 코드에서만 막음 | 같은 순간에 같은 아이디로 두 명이 신청하면 둘 다 접수될 수 있음 | 운영진 승인 단계에서 확인. DB 유니크 제약은 경고 없는 마이그레이션 방법을 정한 뒤 추가 |
 | `npm audit` 남은 항목 | Next 14의 서버 액션 DoS·SSRF 등(높음), zod·postcss | Next 15/16, zod 4 메이저 업그레이드 필요. 이미지 최적화 RCE(심각)는 `images.unoptimized`로 경로 차단 |
